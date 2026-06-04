@@ -854,7 +854,6 @@
 
         /* ===================== Skills ===================== */
         #skills {
-            background: rgba(18, 18, 26, 0.6);
         }
         .skills-cloud {
             display: flex;
@@ -882,7 +881,138 @@
             box-shadow: 0 0 20px var(--glow-purple);
         }
 
-        /* ===================== Footer ===================== */
+        /* ===================== Others Gallery ===================== */
+        .others-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1.5rem;
+        }
+        .others-list .others-item {
+            display: flex;
+            gap: 1.5rem;
+            align-items: center;
+            border-radius: var(--radius);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            padding: 1rem;
+            transition: all 0.3s ease;
+            opacity: 0;
+            transform: translateX(-20px);
+        }
+        .others-list .others-item:hover {
+            border-color: var(--accent-1);
+            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.1);
+            transform: translateX(4px);
+        }
+        .others-list .others-item .others-image {
+            flex-shrink: 0;
+            width: 200px;
+            height: 150px;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .others-list .others-item .others-image img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            display: block;
+        }
+        .others-list .others-item .others-text {
+            flex: 1;
+        }
+        .others-list .others-item .others-text h4 {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.4rem;
+        }
+        .others-list .others-item .others-text p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===================== Lightbox ===================== */
+        .lightbox-overlay {
+            display: none;
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            background: rgba(0,0,0,0.92);
+            backdrop-filter: blur(8px);
+            justify-content: center;
+            align-items: center;
+            cursor: zoom-out;
+            padding: 2rem;
+        }
+        .lightbox-overlay.active {
+            display: flex;
+        }
+        .lightbox-overlay img {
+            max-width: 90vw;
+            max-height: 90vh;
+            object-fit: contain;
+            border-radius: 8px;
+            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
+            animation: lightboxIn 0.3s ease;
+        }
+        @keyframes lightboxIn {
+            from { opacity: 0; transform: scale(0.9); }
+            to   { opacity: 1; transform: scale(1); }
+        }
+        .lightbox-overlay .lightbox-close {
+            position: absolute;
+            top: 1.5rem;
+            right: 2rem;
+            width: 40px;
+            height: 40px;
+            background: rgba(255,255,255,0.1);
+            border-radius: 50%;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            color: #fff;
+            font-size: 1.5rem;
+            cursor: pointer;
+            transition: background 0.3s;
+            border: none;
+        }
+        .lightbox-overlay .lightbox-close:hover {
+            background: rgba(255,255,255,0.25);
+        }
+        .lightbox-nav {
+            position: absolute;
+            top: 50%;
+            transform: translateY(-50%);
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            background: rgba(255,255,255,0.08);
+            border: 1px solid rgba(255,255,255,0.15);
+            color: #fff;
+            font-size: 1.8rem;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            z-index: 10;
+            transition: all 0.3s;
+        }
+        .lightbox-nav:hover {
+            background: rgba(255,255,255,0.2);
+            border-color: var(--accent-1);
+        }
+        .lightbox-nav.prev { left: 1.5rem; }
+        .lightbox-nav.next { right: 1.5rem; }
+        .lightbox-counter {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            color: rgba(255,255,255,0.5);
+            font-size: 0.85rem;
+            font-family: var(--font-mono);
+            letter-spacing: 0.05em;
+        }
         footer {
             padding: 3rem 2rem;
             text-align: center;
@@ -960,6 +1090,15 @@
                 grid-template-columns: repeat(3, 1fr);
                 gap: 0.8rem;
             }
+            .others-list .others-item {
+                flex-direction: column;
+                align-items: flex-start;
+            }
+            .others-list .others-item .others-image {
+                width: 100%;
+                height: auto;
+                aspect-ratio: 4 / 3;
+            }
 
             section {
                 padding: 4rem 1.2rem;
@@ -1027,6 +1166,7 @@
             <li><a href="#experience">Experience</a></li>
             <li><a href="#honors">Honors</a></li>
             <li><a href="#skills">Skills</a></li>
+            <li><a href="#others">Others</a></li>
         </ul>
     </nav>
 
@@ -1289,7 +1429,7 @@
     </section>
 
     <!-- ==================== Honors ==================== -->
-    <section id="honors">
+    <section id="honors" style="background: rgba(18, 18, 26, 0.6);">
         <div class="section-container">
             <div class="section-header" data-reveal>
                 <div class="section-label">Recognition</div>
@@ -1388,6 +1528,74 @@
             </div>
         </div>
     </section>
+
+    <!-- ==================== Others ==================== -->
+    <section id="others" style="background: rgba(18, 18, 26, 0.6);">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">Moments</div>
+                <h2 class="section-title">Others</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="others-list" id="othersList">
+                <div class="others-item">
+                    <div class="others-image">
+                        <img src="IMG_20260321_205424.jpg" alt="AAG 2026 Group Photo">
+                    </div>
+                    <div class="others-text">
+                        <h4>AAG 2026, San Francisco</h4>
+                        <p>Symposium group photo at the American Association of Geographers (AAG) Annual Meeting 2026. Great discussions on GeoAI and urban sustainability with colleagues from around the world.</p>
+                    </div>
+                </div>
+                <!-- Hidden images for AAG lightbox -->
+                <div class="others-item" style="display:none">
+                    <div class="others-image">
+                        <img src="mmexport1774123899007.jpg" alt="Conference Presentation">
+                    </div>
+                </div>
+                <div class="others-item" style="display:none">
+                    <div class="others-image">
+                        <img src="mmexport1774124042109.jpg" alt="Panel Discussion">
+                    </div>
+                </div>
+                <div class="others-item" style="display:none">
+                    <div class="others-image">
+                        <img src="mmexport1774072418189.jpg" alt="Conference Moments">
+                    </div>
+                </div>
+                <!-- IGHRN Workshop -->
+                <div class="others-item">
+                    <div class="others-image">
+                        <img src="021.jpg" alt="IGHRN Workshop Group Photo">
+                    </div>
+                    <div class="others-text">
+                        <h4>2025 IGHRN Workshop, CUHK</h4>
+                        <p>2025 International Geospatial Health Research Network Workshop (IGHRN Workshop 2025) hosted at the Institute of Space and Earth Information Science (ISEIS), The Chinese University of Hong Kong. Collaborative discussions on geospatial health research and global partnerships.</p>
+                    </div>
+                </div>
+                <!-- Hidden images for IGHRN lightbox -->
+                <div class="others-item" style="display:none">
+                    <div class="others-image">
+                        <img src="022.jpg" alt="IGHRN Workshop Discussion">
+                    </div>
+                </div>
+                <div class="others-item" style="display:none">
+                    <div class="others-image">
+                        <img src="023.jpg" alt="IGHRN Workshop Group">
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Lightbox ==================== -->
+    <div class="lightbox-overlay" id="lightbox">
+        <button class="lightbox-close" id="lightboxClose">&times;</button>
+        <button class="lightbox-nav prev" id="lbPrev">&#8249;</button>
+        <img src="" alt="" id="lightboxImg">
+        <button class="lightbox-nav next" id="lbNext">&#8250;</button>
+        <div class="lightbox-counter" id="lbCounter"></div>
+    </div>
 
     <!-- ==================== Footer ==================== -->
     <footer>
@@ -1848,6 +2056,22 @@
             });
         });
 
+        // ===================== Others Gallery Stagger =====================
+        gsap.utils.toArray('.others-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                x: 0,
+                duration: 0.7,
+                ease: 'power3.out',
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: item,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
         // ===================== Mobile Navigation =====================
         const navToggle = document.getElementById('navToggle');
         const navLinks = document.getElementById('navLinks');
@@ -1892,6 +2116,73 @@
         window.addEventListener('resize', () => {
             clearTimeout(resizeTimer);
             resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
+        });
+
+        // ===================== Lightbox =====================
+        const lightbox = document.getElementById('lightbox');
+        const lightboxImg = document.getElementById('lightboxImg');
+        const lightboxClose = document.getElementById('lightboxClose');
+        const lbPrev = document.getElementById('lbPrev');
+        const lbNext = document.getElementById('lbNext');
+        const lbCounter = document.getElementById('lbCounter');
+
+        function getGalleryImages() {
+            return Array.from(document.querySelectorAll('.others-image img')).map(img => ({
+                src: img.src,
+                alt: img.alt
+            }));
+        }
+
+        function openLightbox(index) {
+            const images = getGalleryImages();
+            if (!images.length) return;
+            lbCurrentIndex = index;
+            updateLightboxImage(images);
+            lightbox.classList.add('active');
+        }
+
+        function updateLightboxImage(images) {
+            const img = images[lbCurrentIndex];
+            lightboxImg.src = img.src;
+            lightboxImg.alt = img.alt;
+            lbCounter.textContent = `${lbCurrentIndex + 1} / ${images.length}`;
+        }
+
+        function closeLightbox() {
+            lightbox.classList.remove('active');
+        }
+
+        function lbNavigate(dir) {
+            const images = getGalleryImages();
+            if (!images.length) return;
+            lbCurrentIndex = (lbCurrentIndex + dir + images.length) % images.length;
+            updateLightboxImage(images);
+        }
+
+        let lbCurrentIndex = 0;
+
+        // Open on image click
+        document.querySelectorAll('.others-image img').forEach((img, i) => {
+            img.addEventListener('click', () => {
+                openLightbox(i);
+            });
+        });
+
+        // Lightbox nav buttons
+        lbPrev.addEventListener('click', (e) => { e.stopPropagation(); lbNavigate(-1); });
+        lbNext.addEventListener('click', (e) => { e.stopPropagation(); lbNavigate(1); });
+
+        // Close on overlay / close button click
+        lightbox.addEventListener('click', closeLightbox);
+        lightboxImg.addEventListener('click', (e) => e.stopPropagation());
+        lightboxClose.addEventListener('click', closeLightbox);
+
+        // Close on Escape, navigate on arrows
+        document.addEventListener('keydown', (e) => {
+            if (!lightbox.classList.contains('active')) return;
+            if (e.key === 'Escape') closeLightbox();
+            else if (e.key === 'ArrowLeft') lbNavigate(-1);
+            else if (e.key === 'ArrowRight') lbNavigate(1);
         });
     </script>
 </body>
