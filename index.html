@@ -536,12 +536,35 @@
             font-size: 5rem;
             position: relative;
             overflow: hidden;
+            cursor: pointer;
+        }
+        .about-avatar .avatar-inner {
+            width: 100%;
+            height: 100%;
+            position: relative;
+            transform-style: preserve-3d;
+            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+        .about-avatar .avatar-inner.flipped {
+            transform: rotateY(180deg);
+        }
+        .about-avatar .avatar-front,
+        .about-avatar .avatar-back {
+            position: absolute;
+            inset: 0;
+            backface-visibility: hidden;
+            border-radius: 50%;
+            overflow: hidden;
+        }
+        .about-avatar .avatar-back {
+            transform: rotateY(180deg);
         }
         .about-avatar .avatar-img {
             width: 100%;
             height: 100%;
             object-fit: cover;
             border-radius: 50%;
+            display: block;
         }
 
         .about-text p {
@@ -1222,8 +1245,15 @@
             <div class="about-grid">
                 <div class="about-avatar-frame" data-reveal-side="left">
                     <div class="avatar-glow"></div>
-                    <div class="about-avatar">
-                        <img src="avatar.jpg" alt="Haoran Ma" class="avatar-img">
+                    <div class="about-avatar" id="avatarFlip">
+                        <div class="avatar-inner">
+                            <div class="avatar-front">
+                                <img src="avatar.jpg" alt="Haoran Ma" class="avatar-img">
+                            </div>
+                            <div class="avatar-back">
+                                <img src="cat.jpg" alt="My Cat" class="avatar-img">
+                            </div>
+                        </div>
                     </div>
                 </div>
                 <div class="about-text" data-reveal-side="right">
@@ -2071,6 +2101,13 @@
                     once: true,
                 }
             });
+        });
+
+        // ===================== Easter Egg: Avatar Flip =====================
+        const avatarFlip = document.getElementById('avatarFlip');
+        avatarFlip.addEventListener('click', () => {
+            const inner = avatarFlip.querySelector('.avatar-inner');
+            inner.classList.toggle('flipped');
         });
 
         // ===================== Mobile Navigation =====================
