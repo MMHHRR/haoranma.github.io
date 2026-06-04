@@ -1,0 +1,1898 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Haoran Ma | Academic Portfolio</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+    <style>
+        /* ===================== Reset & Base ===================== */
+        *,
+        *::before,
+        *::after {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        :root {
+            --bg-primary: #0a0a0f;
+            --bg-secondary: #12121a;
+            --bg-card: #1a1a2e;
+            --text-primary: #e8e8f0;
+            --text-secondary: #9090a8;
+            --text-muted: #606078;
+            --accent-1: #6c5ce7;
+            --accent-2: #00cec9;
+            --accent-3: #fd79a8;
+            --accent-gradient: linear-gradient(135deg, #6c5ce7, #00cec9);
+            --accent-gradient-alt: linear-gradient(135deg, #fd79a8, #6c5ce7);
+            --glow-purple: rgba(108, 92, 231, 0.3);
+            --glow-teal: rgba(0, 206, 201, 0.3);
+            --border-color: rgba(108, 92, 231, 0.15);
+            --radius: 16px;
+            --radius-sm: 8px;
+            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+            --font-mono: 'JetBrains Mono', monospace;
+        }
+
+        html {
+            scroll-behavior: smooth;
+        }
+
+        body {
+            font-family: var(--font-sans);
+            background: var(--bg-primary);
+            color: var(--text-primary);
+            line-height: 1.7;
+            overflow-x: hidden;
+            -webkit-font-smoothing: antialiased;
+        }
+
+        /* ===================== Scrollbar ===================== */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: var(--bg-primary);
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--accent-1);
+            border-radius: 3px;
+        }
+
+        /* ===================== Navigation ===================== */
+        nav {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            z-index: 1000;
+            padding: 1.2rem 3rem;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
+        }
+        nav.scrolled {
+            background: rgba(10, 10, 15, 0.85);
+            backdrop-filter: blur(20px) saturate(1.5);
+            box-shadow: 0 1px 0 var(--border-color);
+        }
+        nav .logo {
+            font-weight: 700;
+            font-size: 1.1rem;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            cursor: pointer;
+            user-select: none;
+        }
+        nav .nav-links {
+            display: flex;
+            gap: 2rem;
+            list-style: none;
+            align-items: center;
+        }
+        nav .nav-links a {
+            color: var(--text-secondary);
+            text-decoration: none;
+            font-size: 0.85rem;
+            font-weight: 500;
+            transition: color 0.3s ease;
+            position: relative;
+        }
+        nav .nav-links a::after {
+            content: '';
+            position: absolute;
+            bottom: -4px;
+            left: 0;
+            width: 0;
+            height: 2px;
+            background: var(--accent-gradient);
+            transition: width 0.3s ease;
+            border-radius: 1px;
+        }
+        nav .nav-links a:hover {
+            color: var(--text-primary);
+        }
+        nav .nav-links a:hover::after {
+            width: 100%;
+        }
+
+        .nav-toggle {
+            display: none;
+            flex-direction: column;
+            gap: 5px;
+            cursor: pointer;
+            background: none;
+            border: none;
+            padding: 5px;
+        }
+        .nav-toggle span {
+            width: 24px;
+            height: 2px;
+            background: var(--text-primary);
+            border-radius: 2px;
+            transition: all 0.3s ease;
+        }
+        .nav-toggle.active span:nth-child(1) {
+            transform: rotate(45deg) translate(5px, 5px);
+        }
+        .nav-toggle.active span:nth-child(2) {
+            opacity: 0;
+        }
+        .nav-toggle.active span:nth-child(3) {
+            transform: rotate(-45deg) translate(5px, -5px);
+        }
+
+        /* ===================== Hero ===================== */
+        #hero {
+            min-height: 100vh;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            position: relative;
+            padding: 6rem 2rem 4rem;
+            text-align: center;
+            overflow: hidden;
+        }
+
+        #hero .bg-canvas {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+        }
+
+        #hero .hero-content {
+            position: relative;
+            z-index: 1;
+            max-width: 900px;
+        }
+
+        /* ===== Floating Geometric Shapes ===== */
+        .hero-shapes {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            overflow: hidden;
+        }
+        .hero-shapes .shape {
+            position: absolute;
+            border: 1.5px solid rgba(108, 92, 231, 0.2);
+            border-radius: 20%;
+            opacity: 0;
+        }
+        .hero-shapes .shape-1 {
+            width: 60px;
+            height: 60px;
+            top: 15%;
+            left: 8%;
+            animation: floatShape 12s ease-in-out infinite, fadeInShape 2s 0.5s forwards;
+            border-color: rgba(108, 92, 231, 0.25);
+            border-radius: 50%;
+        }
+        .hero-shapes .shape-2 {
+            width: 40px;
+            height: 40px;
+            top: 25%;
+            right: 12%;
+            animation: floatShape 10s ease-in-out 1s infinite, fadeInShape 2s 0.8s forwards;
+            border-color: rgba(0, 206, 201, 0.2);
+            transform: rotate(45deg);
+        }
+        .hero-shapes .shape-3 {
+            width: 80px;
+            height: 80px;
+            bottom: 20%;
+            left: 5%;
+            animation: floatShape 15s ease-in-out 2s infinite, fadeInShape 2s 1s forwards;
+            border-color: rgba(108, 92, 231, 0.15);
+            border-radius: 50%;
+        }
+        .hero-shapes .shape-4 {
+            width: 30px;
+            height: 30px;
+            bottom: 30%;
+            right: 8%;
+            animation: floatShape 8s ease-in-out 0.5s infinite, fadeInShape 2s 0.6s forwards;
+            border-color: rgba(0, 206, 201, 0.25);
+            border-radius: 50%;
+        }
+        .hero-shapes .shape-5 {
+            width: 50px;
+            height: 50px;
+            top: 50%;
+            left: 50%;
+            animation: floatShape 14s ease-in-out 3s infinite, fadeInShape 2s 1.2s forwards;
+            border-color: rgba(253, 121, 168, 0.15);
+            transform: rotate(30deg);
+        }
+        .hero-shapes .shape-6 {
+            width: 20px;
+            height: 20px;
+            top: 10%;
+            left: 40%;
+            animation: floatShape 9s ease-in-out 1.5s infinite, fadeInShape 2s 0.9s forwards;
+            border-color: rgba(108, 92, 231, 0.3);
+            border-radius: 50%;
+        }
+        @keyframes floatShape {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            25% { transform: translateY(-20px) rotate(90deg); }
+            50% { transform: translateY(10px) rotate(180deg); }
+            75% { transform: translateY(-15px) rotate(270deg); }
+        }
+        @keyframes fadeInShape {
+            to { opacity: 1; }
+        }
+
+        /* ===== Subtle Grid Overlay ===== */
+        .hero-grid {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            z-index: 0;
+            pointer-events: none;
+            background-image:
+                linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
+                linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
+            background-size: 60px 60px;
+            opacity: 0;
+            animation: gridFadeIn 2s 0.3s forwards;
+        }
+        @keyframes gridFadeIn {
+            to { opacity: 1; }
+        }
+
+        .hero-badge {
+            display: inline-block;
+            padding: 0.4rem 1.2rem;
+            border: 1px solid var(--border-color);
+            border-radius: 100px;
+            font-size: 0.75rem;
+            color: var(--text-secondary);
+            letter-spacing: 0.1em;
+            text-transform: uppercase;
+            margin-bottom: 2rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+
+        .hero-name {
+            font-size: clamp(3rem, 8vw, 5.5rem);
+            font-weight: 800;
+            line-height: 1.1;
+            margin-bottom: 1rem;
+            opacity: 0;
+            transform: translateY(30px);
+            position: relative;
+        }
+        .hero-name::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 50%;
+            width: 120%;
+            height: 120%;
+            transform: translate(-50%, -50%);
+            background: radial-gradient(ellipse at center, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
+            pointer-events: none;
+            animation: spotlight 4s ease-in-out infinite;
+        }
+        @keyframes spotlight {
+            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
+            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
+        }
+        .hero-name .gradient-text {
+            background: linear-gradient(135deg, #6c5ce7, #00cec9, #fd79a8, #6c5ce7);
+            background-size: 300% 300%;
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            animation: gradientShift 6s ease-in-out infinite;
+        }
+        @keyframes gradientShift {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .hero-title {
+            font-size: clamp(1rem, 2vw, 1.3rem);
+            color: var(--text-secondary);
+            font-weight: 400;
+            margin-bottom: 0.5rem;
+            min-height: 1.8em;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-title .typing-cursor {
+            display: inline-block;
+            width: 2px;
+            height: 1.2em;
+            background: var(--accent-2);
+            margin-left: 4px;
+            vertical-align: text-bottom;
+            animation: blink 0.8s step-end infinite;
+        }
+        @keyframes blink {
+            50% { opacity: 0; }
+        }
+
+        .hero-subtitle {
+            font-size: 1rem;
+            color: var(--text-muted);
+            margin-top: 0.5rem;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-subtitle a {
+            color: var(--accent-2);
+            text-decoration: none;
+            transition: color 0.3s;
+            display: inline-flex;
+            align-items: center;
+        }
+        .hero-subtitle a:hover {
+            color: var(--accent-1);
+        }
+
+        .hero-cta {
+            margin-top: 2.5rem;
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+            opacity: 0;
+            transform: translateY(20px);
+        }
+        .hero-cta .btn {
+            padding: 0.8rem 2rem;
+            border-radius: 50px;
+            font-size: 0.9rem;
+            font-weight: 600;
+            text-decoration: none;
+            transition: all 0.3s ease;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.5rem;
+            border: none;
+            cursor: pointer;
+            font-family: var(--font-sans);
+        }
+        .hero-cta .btn-primary {
+            background: var(--accent-gradient);
+            color: #fff;
+            box-shadow: 0 4px 20px var(--glow-purple);
+        }
+        .hero-cta .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 8px 30px var(--glow-purple);
+        }
+        .hero-cta .btn-outline {
+            background: transparent;
+            color: var(--text-primary);
+            border: 1px solid var(--border-color);
+        }
+        .hero-cta .btn-outline:hover {
+            border-color: var(--accent-1);
+            background: rgba(108, 92, 231, 0.1);
+            transform: translateY(-2px);
+        }
+
+        .hero-scroll-indicator {
+            position: absolute;
+            bottom: 2rem;
+            left: 50%;
+            transform: translateX(-50%);
+            z-index: 1;
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            gap: 0.5rem;
+            color: var(--text-muted);
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            opacity: 0;
+        }
+        .scroll-line {
+            width: 1px;
+            height: 40px;
+            background: linear-gradient(to bottom, var(--accent-1), transparent);
+            animation: scrollPulse 2s ease-in-out infinite;
+        }
+        @keyframes scrollPulse {
+            0%,
+            100% {
+                opacity: 0.3;
+                transform: scaleY(0.5);
+            }
+            50% {
+                opacity: 1;
+                transform: scaleY(1);
+            }
+        }
+
+        /* ===================== Sections Common ===================== */
+        section {
+            padding: 6rem 2rem;
+            position: relative;
+        }
+        .section-container {
+            max-width: 1100px;
+            margin: 0 auto;
+        }
+
+        .section-header {
+            text-align: center;
+            margin-bottom: 4rem;
+        }
+        .section-label {
+            display: inline-block;
+            font-size: 0.7rem;
+            letter-spacing: 0.15em;
+            text-transform: uppercase;
+            color: var(--accent-2);
+            font-weight: 600;
+            margin-bottom: 0.8rem;
+            font-family: var(--font-mono);
+        }
+        .section-title {
+            font-size: clamp(2rem, 4vw, 2.8rem);
+            font-weight: 700;
+            margin-bottom: 0.8rem;
+        }
+        .section-desc {
+            color: var(--text-secondary);
+            max-width: 600px;
+            margin: 0 auto;
+            font-size: 1rem;
+        }
+
+        /* ===================== About ===================== */
+        #about {
+            background: rgba(18, 18, 26, 0.6);
+        }
+        .about-grid {
+            display: grid;
+            grid-template-columns: 1fr 1.5fr;
+            gap: 2rem;
+            align-items: center;
+        }
+        .about-avatar-frame {
+            position: relative;
+            width: 100%;
+            max-width: 200px;
+            margin: 0 auto;
+        }
+        .about-avatar-frame .avatar-glow {
+            position: absolute;
+            top: -10px;
+            left: -10px;
+            right: -10px;
+            bottom: -10px;
+            border-radius: 50%;
+            background: var(--accent-gradient);
+            opacity: 0.2;
+            filter: blur(30px);
+            animation: glowPulse 4s ease-in-out infinite;
+        }
+        @keyframes glowPulse {
+            0%,
+            100% {
+                opacity: 0.15;
+                transform: scale(1);
+            }
+            50% {
+                opacity: 0.3;
+                transform: scale(1.05);
+            }
+        }
+        .about-avatar {
+            width: 100%;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background: var(--bg-card);
+            border: 2px solid var(--border-color);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 5rem;
+            position: relative;
+            overflow: hidden;
+        }
+        .about-avatar .avatar-img {
+            width: 100%;
+            height: 100%;
+            object-fit: cover;
+            border-radius: 50%;
+        }
+
+        .about-text p {
+            color: var(--text-secondary);
+            margin-bottom: 1.2rem;
+            font-size: 1rem;
+        }
+        .about-text .highlight {
+            color: var(--text-primary);
+            font-weight: 500;
+        }
+        .about-stats {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 1.5rem;
+            margin-top: 2rem;
+        }
+        .about-stat {
+            text-align: center;
+            padding: 1rem;
+            border-radius: var(--radius-sm);
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            transition: transform 0.3s ease, border-color 0.3s ease;
+        }
+        .about-stat:hover {
+            transform: translateY(-4px);
+            border-color: var(--accent-1);
+        }
+        .about-stat .stat-number {
+            font-size: 1.8rem;
+            font-weight: 800;
+            background: var(--accent-gradient);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            font-family: var(--font-mono);
+        }
+        .about-stat .stat-label {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+            margin-top: 0.2rem;
+        }
+
+        /* ===================== Research Interests ===================== */
+        .interests-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+            gap: 1.5rem;
+        }
+        .interest-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 2rem;
+            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+
+        }
+        .interest-card:hover {
+            transform: translateY(-8px) scale(1.02);
+            border-color: var(--accent-1);
+            box-shadow: 0 12px 40px rgba(108, 92, 231, 0.15);
+        }
+        .interest-card .icon {
+            font-size: 2rem;
+            margin-bottom: 1rem;
+            display: block;
+        }
+        .interest-card .icon svg {
+            width: 2rem;
+            height: 2rem;
+            fill: none;
+            stroke: var(--accent-1);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+        }
+        .interest-card h3 {
+            font-size: 1.1rem;
+            font-weight: 600;
+            margin-bottom: 0.5rem;
+        }
+        .interest-card p {
+            font-size: 0.85rem;
+            color: var(--text-secondary);
+            line-height: 1.6;
+        }
+
+        /* ===================== Publications ===================== */
+        #publications {
+        }
+
+        .publication-list {
+            display: flex;
+            flex-direction: column;
+            gap: 1rem;
+        }
+        .pub-item {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.5rem;
+            transition: all 0.3s ease;
+        }
+        .pub-item:hover {
+            border-color: var(--accent-1);
+            background: rgba(108, 92, 231, 0.05);
+            transform: translateX(4px);
+        }
+        .pub-item .pub-authors {
+            font-size: 0.8rem;
+            color: var(--text-muted);
+            margin-bottom: 0.3rem;
+            font-family: var(--font-mono);
+        }
+        .pub-item .pub-authors strong {
+            color: var(--accent-2);
+        }
+        .pub-item .pub-title {
+            font-size: 1rem;
+            font-weight: 600;
+            margin-bottom: 0.3rem;
+            line-height: 1.4;
+        }
+        .pub-item .pub-title a {
+            color: var(--text-primary);
+            text-decoration: none;
+            transition: color 0.3s;
+        }
+        .pub-item .pub-title a:hover {
+            color: var(--accent-2);
+        }
+        .pub-item .pub-journal {
+            font-size: 0.8rem;
+            color: var(--text-secondary);
+        }
+        .pub-item .pub-journal em {
+            font-style: italic;
+        }
+        .pub-item .pub-tag {
+            display: inline-block;
+            padding: 0.15rem 0.6rem;
+            border-radius: 4px;
+            font-size: 0.65rem;
+            font-weight: 600;
+            margin-right: 0.4rem;
+            margin-top: 0.4rem;
+            text-transform: uppercase;
+            letter-spacing: 0.05em;
+            font-family: var(--font-mono);
+        }
+        .pub-tag.journal {
+            background: rgba(0, 206, 201, 0.15);
+            color: var(--accent-2);
+        }
+        .pub-tag.conference {
+            background: rgba(108, 92, 231, 0.15);
+            color: var(--accent-1);
+        }
+        .pub-tag.preprint {
+            background: rgba(253, 121, 168, 0.15);
+            color: var(--accent-3);
+        }
+
+        .pub-filter {
+            display: flex;
+            gap: 0.8rem;
+            justify-content: center;
+            margin-bottom: 2rem;
+            flex-wrap: wrap;
+        }
+        .pub-filter button {
+            padding: 0.4rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.8rem;
+            font-weight: 500;
+            border: 1px solid var(--border-color);
+            background: transparent;
+            color: var(--text-secondary);
+            cursor: pointer;
+            transition: all 0.3s ease;
+            font-family: var(--font-sans);
+        }
+        .pub-filter button.active,
+        .pub-filter button:hover {
+            border-color: var(--accent-1);
+            background: rgba(108, 92, 231, 0.1);
+            color: var(--text-primary);
+        }
+
+        /* ===================== Experience ===================== */
+        .timeline {
+            position: relative;
+            padding-left: 3rem;
+        }
+        .timeline::before {
+            content: '';
+            position: absolute;
+            left: 8px;
+            top: 0;
+            bottom: 0;
+            width: 2px;
+            background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), transparent);
+        }
+        .timeline-item {
+            position: relative;
+            margin-bottom: 2.5rem;
+        }
+        .timeline-item:last-child {
+            margin-bottom: 0;
+        }
+        .timeline-item .dot {
+            position: absolute;
+            left: -1.6rem;
+            top: 4px;
+            width: 18px;
+            height: 18px;
+            border-radius: 50%;
+            background: var(--bg-secondary);
+            border: 2px solid var(--accent-1);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .timeline-item .dot::after {
+            content: '';
+            width: 6px;
+            height: 6px;
+            border-radius: 50%;
+            background: var(--accent-1);
+        }
+        .timeline-item .exp-header {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            flex-wrap: wrap;
+            gap: 0.5rem;
+            margin-bottom: 0.5rem;
+        }
+        .timeline-item .exp-role {
+            font-size: 1.1rem;
+            font-weight: 600;
+        }
+        .timeline-item .exp-date {
+            font-size: 0.8rem;
+            color: var(--accent-2);
+            font-family: var(--font-mono);
+            white-space: nowrap;
+        }
+        .timeline-item .exp-org {
+            font-size: 0.9rem;
+            color: var(--text-secondary);
+            margin-bottom: 0.5rem;
+        }
+        .timeline-item .exp-desc {
+            font-size: 0.85rem;
+            color: var(--text-muted);
+            line-height: 1.7;
+        }
+
+        /* ===================== Honors ===================== */
+        .honors-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 1rem;
+        }
+        .honor-card {
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            border-radius: var(--radius);
+            padding: 1.2rem 1.5rem;
+            display: flex;
+            align-items: center;
+            gap: 1rem;
+            transition: all 0.3s ease;
+        }
+        .honor-card:hover {
+            border-color: var(--accent-1);
+            transform: translateY(-4px);
+            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.1);
+        }
+        .honor-card .honor-icon {
+            font-size: 1.5rem;
+            flex-shrink: 0;
+        }
+        .honor-card .honor-icon svg {
+            width: 1.5rem;
+            height: 1.5rem;
+            fill: none;
+            stroke: var(--accent-1);
+            stroke-width: 1.5;
+            stroke-linecap: round;
+            stroke-linejoin: round;
+            display: block;
+        }
+        .honor-card .honor-info h4 {
+            font-size: 0.9rem;
+            font-weight: 600;
+        }
+        .honor-card .honor-info span {
+            font-size: 0.78rem;
+            color: var(--text-muted);
+        }
+        .honor-card .honor-year {
+            margin-left: auto;
+            font-size: 0.75rem;
+            color: var(--accent-2);
+            font-family: var(--font-mono);
+            flex-shrink: 0;
+        }
+
+        /* ===================== Skills ===================== */
+        #skills {
+            background: rgba(18, 18, 26, 0.6);
+        }
+        .skills-cloud {
+            display: flex;
+            flex-wrap: wrap;
+            gap: 0.8rem;
+            justify-content: center;
+            max-width: 700px;
+            margin: 0 auto;
+        }
+        .skill-tag {
+            padding: 0.5rem 1.2rem;
+            border-radius: 50px;
+            font-size: 0.85rem;
+            font-weight: 500;
+            background: var(--bg-card);
+            border: 1px solid var(--border-color);
+            color: var(--text-secondary);
+            transition: all 0.3s ease;
+            cursor: default;
+        }
+        .skill-tag:hover {
+            border-color: var(--accent-1);
+            color: var(--accent-2);
+            transform: scale(1.08);
+            box-shadow: 0 0 20px var(--glow-purple);
+        }
+
+        /* ===================== Footer ===================== */
+        footer {
+            padding: 3rem 2rem;
+            text-align: center;
+            border-top: 1px solid var(--border-color);
+        }
+        footer .social-links {
+            display: flex;
+            justify-content: center;
+            gap: 1.5rem;
+            margin-bottom: 1.5rem;
+        }
+        footer .social-links a {
+            color: var(--text-muted);
+            font-size: 0.85rem;
+            text-decoration: none;
+            transition: color 0.3s;
+            display: flex;
+            align-items: center;
+            gap: 0.3rem;
+        }
+        footer .social-links a:hover {
+            color: var(--accent-2);
+        }
+        footer .copyright {
+            font-size: 0.75rem;
+            color: var(--text-muted);
+        }
+
+        /* ===================== Particles Canvas ===================== */
+        #particles-canvas {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        /* ===================== Responsive ===================== */
+        @media (max-width: 768px) {
+            nav {
+                padding: 1rem 1.5rem;
+            }
+            nav .nav-links {
+                position: fixed;
+                top: 0;
+                right: -100%;
+                width: 70%;
+                height: 100vh;
+                background: rgba(10, 10, 15, 0.97);
+                backdrop-filter: blur(20px);
+                flex-direction: column;
+                justify-content: center;
+                gap: 2rem;
+                transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
+                padding: 2rem;
+            }
+            nav .nav-links.open {
+                right: 0;
+            }
+            .nav-toggle {
+                display: flex;
+                z-index: 10;
+            }
+
+            .about-grid {
+                grid-template-columns: 1fr;
+                gap: 2rem;
+            }
+            .about-avatar-frame {
+                max-width: 200px;
+            }
+            .about-stats {
+                grid-template-columns: repeat(3, 1fr);
+                gap: 0.8rem;
+            }
+
+            section {
+                padding: 4rem 1.2rem;
+            }
+            .timeline {
+                padding-left: 2.5rem;
+            }
+            .timeline-item .dot {
+                left: -1.2rem;
+                width: 14px;
+                height: 14px;
+            }
+
+            .hero-cta .btn {
+                padding: 0.7rem 1.5rem;
+                font-size: 0.8rem;
+            }
+        }
+
+        @media (max-width: 480px) {
+            .about-stats {
+                grid-template-columns: repeat(2, 1fr);
+            }
+            .about-stat .stat-number {
+                font-size: 1.4rem;
+            }
+        }
+
+        /* ===================== Section divider ===================== */
+        .section-divider {
+            width: 60px;
+            height: 3px;
+            background: var(--accent-gradient);
+            border-radius: 2px;
+            margin: 1rem auto 0;
+        }
+
+        /* ===================== Reduced motion ===================== */
+        @media (prefers-reduced-motion: reduce) {
+            *,
+            *::before,
+            *::after {
+                animation-duration: 0.01ms !important;
+                animation-iteration-count: 1 !important;
+                transition-duration: 0.01ms !important;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- ==================== Background Canvas ==================== -->
+    <canvas id="particles-canvas"></canvas>
+
+    <!-- ==================== Navigation ==================== -->
+    <nav id="navbar">
+        <span class="logo">Haoran Ma</span>
+        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
+            <span></span><span></span><span></span>
+        </button>
+        <ul class="nav-links" id="navLinks">
+            <li><a href="#about">About</a></li>
+            <li><a href="#publications">Publications</a></li>
+            <li><a href="#presentations">Presentations</a></li>
+            <li><a href="#experience">Experience</a></li>
+            <li><a href="#honors">Honors</a></li>
+            <li><a href="#skills">Skills</a></li>
+        </ul>
+    </nav>
+
+    <!-- ==================== Hero ==================== -->
+    <section id="hero">
+        <div class="hero-grid"></div>
+        <div class="hero-shapes">
+            <div class="shape shape-1"></div>
+            <div class="shape shape-2"></div>
+            <div class="shape shape-3"></div>
+            <div class="shape shape-4"></div>
+            <div class="shape shape-5"></div>
+            <div class="shape shape-6"></div>
+        </div>
+        <div class="hero-content">
+            <div class="hero-badge">PhD Student · GeoAI · CUHK</div>
+            <h1 class="hero-name">
+                <span class="gradient-text">Haoran Ma</span>
+            </h1>
+            <div class="hero-title" id="heroTitle"></div>
+            <div class="hero-subtitle">
+                <a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&hl=zh-CN" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg>Google Scholar</a>
+                &nbsp;·&nbsp; <a href="https://www.researchgate.net/profile/Haoran-Ma-11" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>ResearchGate</a>
+                &nbsp;·&nbsp; <a href="https://github.com/MMHHRR" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
+                &nbsp;·&nbsp; <a href="mailto:haoranma@link.cuhk.edu.hk"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>Contact</a>
+            </div>
+            <div class="hero-cta">
+                <a href="#publications" class="btn btn-primary">
+                    <svg viewBox="0 0 24 24" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
+                    Publications
+                </a>
+                <a href="#about" class="btn btn-outline">
+                    <svg viewBox="0 0 24 24" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
+                    About Me
+                </a>
+            </div>
+        </div>
+        <div class="hero-scroll-indicator" id="scrollIndicator">
+            <span>Scroll</span>
+            <div class="scroll-line"></div>
+        </div>
+    </section>
+
+    <!-- ==================== About ==================== -->
+    <section id="about">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">About</div>
+                <h2 class="section-title">Who I Am</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="about-grid">
+                <div class="about-avatar-frame" data-reveal-side="left">
+                    <div class="avatar-glow"></div>
+                    <div class="about-avatar">
+                        <img src="avatar.jpg" alt="Haoran Ma" class="avatar-img">
+                    </div>
+                </div>
+                <div class="about-text" data-reveal-side="right">
+                    <p>
+                        My name is  <span class="highlight">Haoran Ma</span>. I'm pursuing a doctoral degree in
+                        <span class="highlight">Earth System and Geoinformation Science</span>
+                        at the <span class="highlight">Institute of Space and Earth Information Science (ISEIS)</span> of the <span class="highlight">Chinese University of Hong Kong (CUHK)</span>.
+                        My research interests include <span class="highlight">GeoAI</span>,
+                        <span class="highlight">environmental health</span>,
+                        <span class="highlight">human mobility</span>, and
+                        <span class="highlight">Vision-Language Models (VLM)</span>.
+                    </p>
+                    <div class="about-stats">
+                        <div class="about-stat">
+                            <div class="stat-number" data-count="347">0</div>
+                            <div class="stat-label">Citation</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="stat-number" data-count="22">0</div>
+                            <div class="stat-label">Publications</div>
+                        </div>
+                        <div class="about-stat">
+                            <div class="stat-number" data-count="4">0</div>
+                            <div class="stat-label">Years of Research</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Publications ==================== -->
+    <section id="publications">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">Research Output</div>
+                <h2 class="section-title">Publications</h2>
+                <p class="section-desc">Peer-reviewed journal articles, conference papers, and preprints</p>
+                <div class="section-divider"></div>
+            </div>
+
+            <div class="pub-filter">
+                <button class="active" data-filter="all">All</button>
+                <button data-filter="journal">Journal</button>
+                <button data-filter="conference">Conference</button>
+                <button data-filter="preprint">Preprint</button>
+            </div>
+
+            <div class="publication-list" id="pubList">
+                <!-- Journal -->
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, & Kwan, M. (2026)</div>
+                    <div class="pub-title"><a href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank">How Human Mobility Shapes Daily Exposure to Greenspaces: A Systematic Review</a></div>
+                    <div class="pub-journal"><em>Environmental Research</em>, (290), 123397</div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>*, Zhou, Z., & Wang, Y. (2025)</div>
+                    <div class="pub-title"><a href="https://doi.org/10.1038/s40494-025-02162-3" target="_blank">Digital preservation and development of architectural heritage from a virtual perspective: a systematic review</a></div>
+                    <div class="pub-journal"><em>npj Heritage Science</em>, (13), 594</div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, & Kwan, M. (2025)</div>
+                    <div class="pub-title"><a href="https://journals.sagepub.com/doi/abs/10.1177/00139165251381467" target="_blank">Seasonal Variations in the Restorative Quality Of Campus Landscapes: A Machine Learning Approach Using Crowdsourced Data</a></div>
+                    <div class="pub-journal"><em>Environment and Behavior</em></div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Zhang, Y., Cui, Y., Kwan, M. & Cai, J. (2025)</div>
+                    <div class="pub-title"><a href="https://journals.sagepub.com/doi/abs/10.1177/23998083251362610" target="_blank">Perceived distance to greenery affects psychological restoration</a></div>
+                    <div class="pub-journal"><em>Environment and Planning B: Urban Analytics and City Science</em></div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Li, J. & Ye, X. (2025)</div>
+                    <div class="pub-title"><a href="https://doi.org/10.1016/j.cities.2025.105939" target="_blank">Deep learning meets urban design: Assessing streetscape aesthetic and design quality through AI and cluster analysis</a></div>
+                    <div class="pub-journal"><em>Cities</em>, (162), 105939</div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Zhang, Y., Liu, P., Zhang, F., & Zhu, P. (2024)</div>
+                    <div class="pub-title"><a href="https://doi.org/10.1016/j.landurbplan.2024.105171" target="_blank">How does spatial structure affect psychological restoration? A method based on Graph Neural Networks and Street View Imagery</a></div>
+                    <div class="pub-journal"><em>Landscape and Urban Planning</em>, (251), 105171</div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <div class="pub-item" data-type="journal">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Xu, Q., & Zhang, Y. (2023)</div>
+                    <div class="pub-title"><a href="https://doi.org/10.1016/j.ufug.2023.128087" target="_blank">High or low? exploring the restorative effects of visual levels on campus spaces using machine learning and street view imagery</a></div>
+                    <div class="pub-journal"><em>Urban Forestry & Urban Greening</em>, 128087</div>
+                    <span class="pub-tag journal">Journal</span>
+                </div>
+
+                <!-- Conference -->
+                <div class="pub-item" data-type="conference">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Wu, D. & Zhang, K. (2026)</div>
+                    <div class="pub-title"><a href="https://papers.cumincad.org/data/works/att/caadria2026_557.pdf" target="_blank">A natural language processing-based approach: mapping human perception by understanding deep semantic features in street view images</a></div>
+                    <div class="pub-journal">CAADRIA 2026</div>
+                    <span class="pub-tag conference">Conference</span>
+                </div>
+
+                <div class="pub-item" data-type="conference">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Zhang, K. & Cai, J. (2025)</div>
+                    <div class="pub-title"><a href="https://www.researchgate.net/profile/Haoran-Ma-11/publication/394081662" target="_blank">Navigating Heat Exposure: Simulation of Route Planning Based on Visual Language Model Agents</a></div>
+                    <div class="pub-journal">ACADIA 2025</div>
+                    <span class="pub-tag conference">Conference</span>
+                </div>
+
+                <div class="pub-item" data-type="conference">
+                    <div class="pub-authors"><strong>Ma, H.</strong>, Zheng, H. (2024)</div>
+                    <div class="pub-title"><a href="https://link.springer.com/chapter/10.1007/978-981-99-8405-3_3" target="_blank">Text Semantics to Image Generation: A Method of Building Facades Design Based on Stable Diffusion Model</a></div>
+                    <div class="pub-journal">CDRF 2023, Springer</div>
+                    <span class="pub-tag conference">Conference</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Presentations ==================== -->
+    <section id="presentations" style="background: rgba(18, 18, 26, 0.6);">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">Presentations</div>
+                <h2 class="section-title">Presentations</h2>
+                <p class="section-desc">Conference talks and academic presentations</p>
+                <div class="section-divider"></div>
+            </div>
+            <div class="publication-list">
+                <div class="pub-item">
+                    <div class="pub-title">Simulating Daily Greenspace Exposure: A Large Language Model Agent-Based Approach</div>
+                    <div class="pub-journal">The 3rd International Conference on Urban Science and Intelligence, Bali, Indonesia</div>
+                    <div class="pub-authors" style="color:var(--accent-2);font-family:var(--font-mono);font-size:0.78rem;margin-top:0.4rem;">Aug 2025</div>
+                </div>
+                <div class="pub-item">
+                    <div class="pub-title">Navigating Heat Exposure: Simulation of Route Planning Based on Visual Language Model Agents</div>
+                    <div class="pub-journal">The Fifth International Conference of Urban Climate and Urban Design, Chongqing, China</div>
+                    <div class="pub-authors" style="color:var(--accent-2);font-family:var(--font-mono);font-size:0.78rem;margin-top:0.4rem;">Jun 2025</div>
+                </div>
+                <div class="pub-item">
+                    <div class="pub-title">A natural language processing-based approach: mapping human perception by understanding deep semantic features in street view images</div>
+                    <div class="pub-journal">Academic Annual Conference of the Geographical Society of China, Hangzhou, China</div>
+                    <div class="pub-authors" style="color:var(--accent-2);font-family:var(--font-mono);font-size:0.78rem;margin-top:0.4rem;">Mar 2025</div>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Experience ==================== -->
+    <section id="experience">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">Career</div>
+                <h2 class="section-title">Experience</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="timeline">
+                <div class="timeline-item">
+                    <div class="dot"></div>
+                    <div class="exp-header">
+                        <span class="exp-role">PhD Student</span>
+                        <span class="exp-date">Aug 2025 – Present</span>
+                    </div>
+                    <div class="exp-org">Institute of Space and Earth Information Science, CUHK</div>
+                    <div class="exp-desc">
+                        Researching GeoAI, environmental psychology, green exposure, inequality, and LLM-based agent models.
+                        Supervised by Prof. Mei-Po Kwan.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="dot"></div>
+                    <div class="exp-header">
+                        <span class="exp-role">Research Assistant</span>
+                        <span class="exp-date">Sep 2024 – Jul 2025</span>
+                    </div>
+                    <div class="exp-org">Institute of Space and Earth Information Science, CUHK</div>
+                    <div class="exp-desc">
+                        Studied urban noise exposure inequality, green space exposure, and health.
+                        Responsible for paper writing, data visualization, and data analysis.
+                    </div>
+                </div>
+
+                <div class="timeline-item">
+                    <div class="dot"></div>
+                    <div class="exp-header">
+                        <span class="exp-role">Visiting Student</span>
+                        <span class="exp-date">Jul 2023 – Sep 2023</span>
+                    </div>
+                    <div class="exp-org">Machine Intelligence Lab, Westlake University</div>
+                    <div class="exp-desc">
+                        Used LLM and VLM as sensing ends for robotic arm control.
+                        Corresponded for robot arm simulation environment and VLM code project.
+                    </div>
+                </div>
+
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Honors ==================== -->
+    <section id="honors">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">Recognition</div>
+                <h2 class="section-title">Honors & Awards</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="honors-grid">
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg></span>
+                    <div class="honor-info">
+                        <h4>China National Scholarship</h4>
+                        <span>Highest national scholarship for outstanding students</span>
+                    </div>
+                    <span class="honor-year">2023</span>
+                </div>
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg></span>
+                    <div class="honor-info">
+                        <h4>China National Scholarship</h4>
+                        <span>National scholarship for undergraduate excellence</span>
+                    </div>
+                    <span class="honor-year">2021</span>
+                </div>
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
+                    <div class="honor-info">
+                        <h4>China Encouragement Scholarship</h4>
+                        <span>National encouragement award</span>
+                    </div>
+                    <span class="honor-year">2019</span>
+                </div>
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                    <div class="honor-info">
+                        <h4>Jiangnan University Academic Scholarship</h4>
+                        <span>First Class</span>
+                    </div>
+                    <span class="honor-year">2022</span>
+                </div>
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
+                    <div class="honor-info">
+                        <h4>Chongqing University Academic Scholarship</h4>
+                        <span>First Class</span>
+                    </div>
+                    <span class="honor-year">2017, 2019</span>
+                </div>
+                <!-- Competitions -->
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
+                    <div class="honor-info">
+                        <h4>National University Digital Art Design Competition</h4>
+                        <span>First Prize</span>
+                    </div>
+                    <span class="honor-year">2022</span>
+                </div>
+                <div class="honor-card">
+                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7a1 1 0 0 1-1-1v-2"/><path d="M14 14.66V17c0 .55.45 1 1 1h2a1 1 0 0 0 1-1v-2"/><path d="M12 2v7m0 0a4 4 0 0 0 4-4M12 9a4 4 0 0 1-4-4"/></svg></span>
+                    <div class="honor-info">
+                        <h4>The 9th China Colleges and Universities Design Competition</h4>
+                        <span>First Prize</span>
+                    </div>
+                    <span class="honor-year">2022</span>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Skills ==================== -->
+    <section id="skills">
+        <div class="section-container">
+            <div class="section-header" data-reveal>
+                <div class="section-label">Expertise</div>
+                <h2 class="section-title">Tools & Skills</h2>
+                <div class="section-divider"></div>
+            </div>
+            <div class="skills-cloud" id="skillsCloud">
+                <span class="skill-tag">Python</span>
+                <span class="skill-tag">GeoAI</span>
+                <span class="skill-tag">Deep Learning</span>
+                <span class="skill-tag">LLM / VLM</span>
+                <span class="skill-tag">Computer Vision</span>
+                <span class="skill-tag">NLP</span>
+                <span class="skill-tag">ArcGIS</span>
+                <span class="skill-tag">Figma</span>
+                <span class="skill-tag">LaTeX</span>
+                <span class="skill-tag">Markdown</span>
+                <span class="skill-tag">AutoCAD</span>
+                <span class="skill-tag">Rhino</span>
+                <span class="skill-tag">PyTorch</span>
+                <span class="skill-tag">GNN</span>
+                <span class="skill-tag">Street View Imagery</span>
+                <span class="skill-tag">Spatial Analysis</span>
+                <span class="skill-tag">Data Visualization</span>
+                <span class="skill-tag">Research Design</span>
+            </div>
+        </div>
+    </section>
+
+    <!-- ==================== Footer ==================== -->
+    <footer>
+        <div class="social-links">
+            <a href="mailto:haoranma@link.cuhk.edu.hk">
+                <svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
+                Email
+            </a>
+            <a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&hl=zh-CN" target="_blank">
+                <svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg>
+                Google Scholar
+            </a>
+            <a href="https://www.researchgate.net/profile/Haoran-Ma-11" target="_blank">
+                <svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
+                ResearchGate
+            </a>
+        </div>
+        <div class="copyright">
+            &copy; 2026 Haoran Ma. Built with GSAP &middot; All rights reserved.
+        </div>
+    </footer>
+
+    <!-- ==================== GSAP ==================== -->
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
+    </script>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js">
+    </script>
+
+    <script>
+        // ===================== Register GSAP Plugins =====================
+        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+
+        // ===================== Enhanced Particles with Mouse Trail =====================
+        const canvas = document.getElementById('particles-canvas');
+        const ctx = canvas.getContext('2d');
+        let particles = [];
+        let mouseTrail = [];
+        let mouseX = 0,
+            mouseY = 0;
+        let mousePX = 0,
+            mousePY = 0;
+        let animationId;
+
+        function resizeCanvas() {
+            canvas.width = window.innerWidth;
+            canvas.height = window.innerHeight;
+        }
+        resizeCanvas();
+        window.addEventListener('resize', resizeCanvas);
+
+        class Particle {
+            constructor() {
+                this.reset();
+            }
+            reset() {
+                this.x = Math.random() * canvas.width;
+                this.y = Math.random() * canvas.height;
+                this.size = Math.random() * 2.5 + 0.5;
+                this.speedX = (Math.random() - 0.5) * 0.6;
+                this.speedY = (Math.random() - 0.5) * 0.6;
+                this.opacity = Math.random() * 0.4 + 0.1;
+                this.baseOpacity = this.opacity;
+                this.hue = 252; // purple hue
+            }
+            update() {
+                this.x += this.speedX;
+                this.y += this.speedY;
+
+                // Mouse repulsion
+                const dx = mouseX - this.x;
+                const dy = mouseY - this.y;
+                const dist = Math.sqrt(dx * dx + dy * dy);
+                if (dist < 200) {
+                    const force = (200 - dist) / 200 * 0.4;
+                    this.x -= dx / dist * force;
+                    this.y -= dy / dist * force;
+                    // Glow near mouse
+                    this.opacity = Math.min(1, this.baseOpacity + (1 - dist / 200) * 0.6);
+                } else {
+                    this.opacity += (this.baseOpacity - this.opacity) * 0.05;
+                }
+
+                // Trail influence
+                for (let t = 0; t < mouseTrail.length; t++) {
+                    const td = mouseTrail[t];
+                    const tdx = td.x - this.x;
+                    const tdy = td.y - this.y;
+                    const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
+                    if (tdist < 120) {
+                        const pull = (120 - tdist) / 120 * 0.02 * (1 - t / mouseTrail.length);
+                        this.x += tdx / tdist * pull;
+                        this.y += tdy / tdist * pull;
+                    }
+                }
+
+                if (this.x < -10 || this.x > canvas.width + 10 ||
+                    this.y < -10 || this.y > canvas.height + 10) {
+                    this.reset();
+                }
+            }
+            draw() {
+                ctx.beginPath();
+                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
+                ctx.fillStyle = `rgba(108, 92, 231, ${this.opacity})`;
+                ctx.fill();
+            }
+        }
+
+        // Create particles
+        const particleCount = Math.min(100, Math.floor(canvas.width * canvas.height / 12000));
+        for (let i = 0; i < particleCount; i++) {
+            particles.push(new Particle());
+        }
+
+        document.addEventListener('mousemove', (e) => {
+            mousePX = mouseX;
+            mousePY = mouseY;
+            mouseX = e.clientX;
+            mouseY = e.clientY;
+            // Add trail point
+            mouseTrail.push({ x: mouseX, y: mouseY, life: 1 });
+            if (mouseTrail.length > 30) mouseTrail.shift();
+        });
+
+        // Also reset trail when mouse leaves
+        document.addEventListener('mouseleave', () => {
+            mouseTrail = [];
+        });
+
+        function animateParticles() {
+            ctx.clearRect(0, 0, canvas.width, canvas.height);
+
+            // Draw mouse trail glow
+            if (mouseTrail.length > 1) {
+                for (let t = 1; t < mouseTrail.length; t++) {
+                    const alpha = (t / mouseTrail.length) * 0.4;
+                    ctx.beginPath();
+                    ctx.moveTo(mouseTrail[t - 1].x, mouseTrail[t - 1].y);
+                    ctx.lineTo(mouseTrail[t].x, mouseTrail[t].y);
+                    ctx.strokeStyle = `rgba(108, 92, 231, ${alpha})`;
+                    ctx.lineWidth = Math.max(1, (t / mouseTrail.length) * 4);
+                    ctx.stroke();
+                }
+                // Glow circle at cursor
+                const gradient = ctx.createRadialGradient(
+                    mouseX, mouseY, 0,
+                    mouseX, mouseY, 80
+                );
+                gradient.addColorStop(0, 'rgba(108, 92, 231, 0.15)');
+                gradient.addColorStop(0.5, 'rgba(0, 206, 201, 0.08)');
+                gradient.addColorStop(1, 'rgba(108, 92, 231, 0)');
+                ctx.fillStyle = gradient;
+                ctx.fillRect(mouseX - 80, mouseY - 80, 160, 160);
+            }
+
+            // Decay trail life
+            for (let t = mouseTrail.length - 1; t >= 0; t--) {
+                mouseTrail[t].life -= 0.03;
+                if (mouseTrail[t].life <= 0) {
+                    mouseTrail.splice(t, 1);
+                }
+            }
+
+            particles.forEach((p, i) => {
+                p.update();
+                p.draw();
+
+                // Connections between particles
+                for (let j = i + 1; j < particles.length; j++) {
+                    const dx = particles[j].x - p.x;
+                    const dy = particles[j].y - p.y;
+                    const dist = Math.sqrt(dx * dx + dy * dy);
+                    if (dist < 150) {
+                        const alpha = 0.08 * (1 - dist / 150);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(particles[j].x, particles[j].y);
+                        ctx.strokeStyle = `rgba(108, 92, 231, ${alpha})`;
+                        ctx.lineWidth = 0.5;
+                        ctx.stroke();
+                    }
+                }
+
+                // Connections from particle to mouse trail
+                for (let t = 0; t < mouseTrail.length; t += 3) {
+                    const td = mouseTrail[t];
+                    const tdx = td.x - p.x;
+                    const tdy = td.y - p.y;
+                    const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
+                    if (tdist < 180) {
+                        const alpha = 0.12 * (1 - tdist / 180) * (1 - t / mouseTrail.length);
+                        ctx.beginPath();
+                        ctx.moveTo(p.x, p.y);
+                        ctx.lineTo(td.x, td.y);
+                        ctx.strokeStyle = `rgba(0, 206, 201, ${alpha})`;
+                        ctx.lineWidth = 0.8;
+                        ctx.stroke();
+                    }
+                }
+            });
+
+            animationId = requestAnimationFrame(animateParticles);
+        }
+        animateParticles();
+
+        // ===================== Typewriter Effect =====================
+        const titles = [
+            'PhD Student in GeoAI & Environmental Psychology',
+            'Exploring How AI Meets Urban Sustainability',
+            'Simulating Human Mobility with LLM Agents',
+            'Mapping Environmental Inequality with Big Data',
+        ];
+
+        let titleIndex = 0;
+        let charIndex = 0;
+        let isDeleting = false;
+        const heroTitle = document.getElementById('heroTitle');
+
+        function typeWriter() {
+            const current = titles[titleIndex];
+
+            if (!isDeleting) {
+                heroTitle.innerHTML = current.substring(0, charIndex + 1) +
+                    '<span class="typing-cursor"></span>';
+                charIndex++;
+                if (charIndex === current.length) {
+                    isDeleting = true;
+                    setTimeout(typeWriter, 2500);
+                    return;
+                }
+                setTimeout(typeWriter, 60 + Math.random() * 40);
+            } else {
+                heroTitle.innerHTML = current.substring(0, charIndex) +
+                    '<span class="typing-cursor"></span>';
+                charIndex--;
+                if (charIndex < 0) {
+                    isDeleting = false;
+                    charIndex = 0;
+                    titleIndex = (titleIndex + 1) % titles.length;
+                    setTimeout(typeWriter, 300);
+                    return;
+                }
+                setTimeout(typeWriter, 30);
+            }
+        }
+
+        // ===================== Hero Entrance Animation =====================
+        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+
+        heroTl
+            .to('.hero-badge', { opacity: 1, y: 0, duration: 0.8 }, 0.3)
+            .to('.hero-name', { opacity: 1, y: 0, duration: 1 }, 0.5)
+            .to('.hero-title', { opacity: 1, y: 0, duration: 0.8 }, 0.8)
+            .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8 }, 1.0)
+            .to('.hero-cta', { opacity: 1, y: 0, duration: 0.8 }, 1.2)
+            .to('.hero-scroll-indicator', { opacity: 1, duration: 0.6 }, 2.0)
+            .call(() => { setTimeout(typeWriter, 500); });
+
+        // ===================== Navbar Scroll Effect =====================
+        const navbar = document.getElementById('navbar');
+
+        ScrollTrigger.create({
+            start: 'top -80',
+            onUpdate: (self) => {
+                if (self.progress > 0) {
+                    navbar.classList.add('scrolled');
+                } else {
+                    navbar.classList.remove('scrolled');
+                }
+            }
+        });
+
+        // ===================== Reveal Animations =====================
+        // Sections reveal — 'top bottom' ensures animation fires as soon
+        // as the element enters the viewport, even after nav-jump scrolling
+        gsap.utils.toArray('[data-reveal]').forEach(el => {
+            gsap.from(el, {
+                opacity: 0,
+                y: 40,
+                duration: 1,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
+        // Side reveals for about section
+        gsap.utils.toArray('[data-reveal-side="left"]').forEach(el => {
+            gsap.from(el, {
+                opacity: 0,
+                x: -50,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
+        gsap.utils.toArray('[data-reveal-side="right"]').forEach(el => {
+            gsap.from(el, {
+                opacity: 0,
+                x: 50,
+                duration: 1.2,
+                ease: 'power3.out',
+                scrollTrigger: {
+                    trigger: el,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
+        // ===================== Stat Number Animation =====================
+        gsap.utils.toArray('.about-stat').forEach(stat => {
+            const numEl = stat.querySelector('.stat-number');
+            const target = parseInt(numEl.dataset.count);
+
+            ScrollTrigger.create({
+                trigger: stat,
+                start: 'top bottom',
+                onEnter: () => {
+                    gsap.to(numEl, {
+                        textContent: target,
+                        duration: 2,
+                        ease: 'power2.out',
+                        snap: { textContent: 1 },
+                        delay: 0.3,
+                        overwrite: 'auto',
+                    });
+                },
+                once: true,
+            });
+        });
+
+        // ===================== Interest Cards Stagger =====================
+        gsap.utils.toArray('.interest-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.12,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
+        // ===================== Publication Items Stagger =====================
+        function animatePubItems(filter) {
+            const items = document.querySelectorAll('.pub-item');
+            items.forEach((item, i) => {
+                const type = item.dataset.type;
+                if (filter === 'all' || type === filter) {
+                    item.style.display = 'block';
+                    gsap.fromTo(item, { opacity: 0, x: -30, scale: 0.98 },
+                        {
+                            opacity: 1,
+                            x: 0,
+                            scale: 1,
+                            duration: 0.5,
+                            ease: 'power3.out',
+                            delay: i * 0.08,
+                            scrollTrigger: {
+                                trigger: item,
+                                start: 'top bottom',
+                                once: true,
+                            }
+                        }
+                    );
+                } else {
+                    item.style.display = 'none';
+                }
+            });
+        }
+
+        // Publication filter buttons
+        document.querySelectorAll('.pub-filter button').forEach(btn => {
+            btn.addEventListener('click', () => {
+                document.querySelectorAll('.pub-filter button').forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                const filter = btn.dataset.filter;
+                // Kill existing ScrollTriggers for pub items
+                ScrollTrigger.getAll().forEach(st => {
+                    if (st.vars.trigger && st.vars.trigger.classList && st.vars.trigger.classList.contains(
+                            'pub-item')) {
+                        st.kill();
+                    }
+                });
+                animatePubItems(filter);
+            });
+        });
+
+        // Initial publication animation
+        setTimeout(() => animatePubItems('all'), 500);
+
+        // ===================== Timeline Items Stagger =====================
+        // Use the section header as trigger; animate in when section enters viewport
+        const experienceTrigger = document.querySelector('#experience .section-container');
+        // Set initial state explicitly
+        gsap.set('.timeline-item', { opacity: 0, y: 30 });
+        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
+            gsap.to(item, {
+                opacity: 1,
+                y: 0,
+                duration: 0.8,
+                ease: 'power3.out',
+                delay: i * 0.15,
+                scrollTrigger: {
+                    trigger: experienceTrigger,
+                    start: 'top bottom',
+                    toggleActions: 'play none none none',
+                    once: true,
+                    invalidateOnRefresh: true,
+                }
+            });
+        });
+
+        // ===================== Honor Cards Stagger =====================
+        gsap.utils.toArray('.honor-card').forEach((card, i) => {
+            gsap.to(card, {
+                opacity: 1,
+                y: 0,
+                duration: 0.6,
+                ease: 'back.out(1.5)',
+                delay: i * 0.08,
+                scrollTrigger: {
+                    trigger: card,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
+        // ===================== Skills Cloud Stagger =====================
+        gsap.utils.toArray('.skill-tag').forEach((tag, i) => {
+            gsap.to(tag, {
+                opacity: 1,
+                scale: 1,
+                duration: 0.5,
+                ease: 'back.out(2)',
+                delay: i * 0.04,
+                scrollTrigger: {
+                    trigger: tag,
+                    start: 'top bottom',
+                    once: true,
+                }
+            });
+        });
+
+        // ===================== Mobile Navigation =====================
+        const navToggle = document.getElementById('navToggle');
+        const navLinks = document.getElementById('navLinks');
+
+        navToggle.addEventListener('click', () => {
+            navToggle.classList.toggle('active');
+            navLinks.classList.toggle('open');
+        });
+
+        // Close nav on link click
+        document.querySelectorAll('.nav-links a').forEach(link => {
+            link.addEventListener('click', () => {
+                navToggle.classList.remove('active');
+                navLinks.classList.remove('open');
+            });
+        });
+
+        // Click logo to scroll to top
+        document.querySelector('.logo').addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ===================== Smooth Anchor Scroll =====================
+        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+            anchor.addEventListener('click', function(e) {
+                e.preventDefault();
+                const target = document.querySelector(this.getAttribute('href'));
+                if (target) {
+                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
+                }
+            });
+        });
+
+        // ===================== Refresh ScrollTrigger =====================
+        // Ensure all ScrollTriggers are properly calculated
+        window.addEventListener('load', () => {
+            ScrollTrigger.refresh();
+        });
+
+        // Refresh on any layout change
+        let resizeTimer;
+        window.addEventListener('resize', () => {
+            clearTimeout(resizeTimer);
+            resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
+        });
+    </script>
+</body>
+</html>
