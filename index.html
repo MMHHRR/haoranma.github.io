@@ -1,2227 +1,871 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>Haoran Ma | Academic Portfolio</title>
-    <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0%25' y1='0%25' x2='100%25' y2='100%25'%3E%3Cstop offset='0%25' stop-color='%236c5ce7'/%3E%3Cstop offset='100%25' stop-color='%2300cec9'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='32' height='32' rx='6' fill='%230a0a0f'/%3E%3Ctext x='16' y='22' font-family='Arial' font-weight='700' font-size='17' fill='url(%23g)' text-anchor='middle'%3EH%3C/text%3E%3C/svg%3E">
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet" />
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Haoran Ma — Home</title>
+  <meta name="description" content="Haoran Ma is a doctoral student in Earth System and Geoinformation Science at The Chinese University of Hong Kong, working on GeoAI, environmental health, human mobility and LLMs.">
+  <meta name="author" content="Haoran Ma">
+  <meta name="theme-color" content="#fcfcf9">
+  <meta name="color-scheme" content="light">
+  <link rel="icon" href="assets/favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="assets/style.css">
+  <meta property="og:type" content="profile">
+  <meta property="og:title" content="Haoran Ma — Home">
+  <meta property="og:description" content="Doctoral student at CUHK working on GeoAI, environmental health, human mobility and LLMs.">
+  <meta property="og:image" content="assets/img/park-map.webp">
+  <script>document.documentElement.classList.add("js");</script>
+  <script type="application/ld+json">
+    {
+      "@context": "https://schema.org",
+      "@type": "Person",
+      "name": "Haoran Ma",
+      "jobTitle": "PhD Researcher",
+      "affiliation": {
+        "@type": "Organization",
+        "name": "The Chinese University of Hong Kong",
+        "department": "Institute of Space and Earth Information Science"
+      },
+      "email": "mailto:haoranma@link.cuhk.edu.hk",
+      "url": "https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ",
+      "knowsAbout": [
+        "GeoAI",
+        "environmental health",
+        "human mobility",
+        "large language models"
+      ]
+    }
+  </script>
+  <noscript>
     <style>
-        /* ===================== Reset & Base ===================== */
-        *,
-        *::before,
-        *::after {
-            margin: 0;
-            padding: 0;
-            box-sizing: border-box;
-        }
-
-        :root {
-            --bg-primary: #0a0a0f;
-            --bg-secondary: #12121a;
-            --bg-card: #1a1a2e;
-            --text-primary: #e8e8f0;
-            --text-secondary: #9090a8;
-            --text-muted: #606078;
-            --accent-1: #6c5ce7;
-            --accent-2: #00cec9;
-            --accent-3: #fd79a8;
-            --accent-gradient: linear-gradient(135deg, #6c5ce7, #00cec9);
-            --accent-gradient-alt: linear-gradient(135deg, #fd79a8, #6c5ce7);
-            --glow-purple: rgba(108, 92, 231, 0.3);
-            --glow-teal: rgba(0, 206, 201, 0.3);
-            --border-color: rgba(108, 92, 231, 0.15);
-            --radius: 16px;
-            --radius-sm: 8px;
-            --font-sans: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
-            --font-mono: 'JetBrains Mono', monospace;
-        }
-
-        html {
-            scroll-behavior: smooth;
-        }
-
-        body {
-            font-family: var(--font-sans);
-            background: var(--bg-primary);
-            color: var(--text-primary);
-            line-height: 1.7;
-            overflow-x: hidden;
-            -webkit-font-smoothing: antialiased;
-        }
-
-        /* ===================== Scrollbar ===================== */
-        ::-webkit-scrollbar {
-            width: 6px;
-        }
-        ::-webkit-scrollbar-track {
-            background: var(--bg-primary);
-        }
-        ::-webkit-scrollbar-thumb {
-            background: var(--accent-1);
-            border-radius: 3px;
-        }
-
-        /* ===================== Navigation ===================== */
-        nav {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            z-index: 1000;
-            padding: 1.2rem 3rem;
-            display: flex;
-            justify-content: space-between;
-            align-items: center;
-            transition: background 0.4s ease, backdrop-filter 0.4s ease, box-shadow 0.4s ease;
-        }
-        nav.scrolled {
-            background: rgba(10, 10, 15, 0.85);
-            backdrop-filter: blur(20px) saturate(1.5);
-            box-shadow: 0 1px 0 var(--border-color);
-        }
-        nav .logo {
-            font-weight: 700;
-            font-size: 1.1rem;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            cursor: pointer;
-            user-select: none;
-        }
-        nav .nav-links {
-            display: flex;
-            gap: 2rem;
-            list-style: none;
-            align-items: center;
-        }
-        nav .nav-links a {
-            color: var(--text-secondary);
-            text-decoration: none;
-            font-size: 0.85rem;
-            font-weight: 500;
-            transition: color 0.3s ease;
-            position: relative;
-        }
-        nav .nav-links a::after {
-            content: '';
-            position: absolute;
-            bottom: -4px;
-            left: 0;
-            width: 0;
-            height: 2px;
-            background: var(--accent-gradient);
-            transition: width 0.3s ease;
-            border-radius: 1px;
-        }
-        nav .nav-links a:hover {
-            color: var(--text-primary);
-        }
-        nav .nav-links a:hover::after {
-            width: 100%;
-        }
-
-        .nav-toggle {
-            display: none;
-            flex-direction: column;
-            gap: 5px;
-            cursor: pointer;
-            background: none;
-            border: none;
-            padding: 5px;
-        }
-        .nav-toggle span {
-            width: 24px;
-            height: 2px;
-            background: var(--text-primary);
-            border-radius: 2px;
-            transition: all 0.3s ease;
-        }
-        .nav-toggle.active span:nth-child(1) {
-            transform: rotate(45deg) translate(5px, 5px);
-        }
-        .nav-toggle.active span:nth-child(2) {
-            opacity: 0;
-        }
-        .nav-toggle.active span:nth-child(3) {
-            transform: rotate(-45deg) translate(5px, -5px);
-        }
-
-        /* ===================== Hero ===================== */
-        #hero {
-            min-height: 100vh;
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            padding: 6rem 2rem 4rem;
-            text-align: center;
-            overflow: hidden;
-        }
-
-        #hero .bg-canvas {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-        }
-
-        #hero .hero-content {
-            position: relative;
-            z-index: 1;
-            max-width: 900px;
-        }
-
-        /* ===== Floating Geometric Shapes ===== */
-        .hero-shapes {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            overflow: hidden;
-        }
-        .hero-shapes .shape {
-            position: absolute;
-            border: 1.5px solid rgba(108, 92, 231, 0.2);
-            border-radius: 20%;
-            opacity: 0;
-        }
-        .hero-shapes .shape-1 {
-            width: 60px;
-            height: 60px;
-            top: 15%;
-            left: 8%;
-            animation: floatShape 12s ease-in-out infinite, fadeInShape 2s 0.5s forwards;
-            border-color: rgba(108, 92, 231, 0.25);
-            border-radius: 50%;
-        }
-        .hero-shapes .shape-2 {
-            width: 40px;
-            height: 40px;
-            top: 25%;
-            right: 12%;
-            animation: floatShape 10s ease-in-out 1s infinite, fadeInShape 2s 0.8s forwards;
-            border-color: rgba(0, 206, 201, 0.2);
-            transform: rotate(45deg);
-        }
-        .hero-shapes .shape-3 {
-            width: 80px;
-            height: 80px;
-            bottom: 20%;
-            left: 5%;
-            animation: floatShape 15s ease-in-out 2s infinite, fadeInShape 2s 1s forwards;
-            border-color: rgba(108, 92, 231, 0.15);
-            border-radius: 50%;
-        }
-        .hero-shapes .shape-4 {
-            width: 30px;
-            height: 30px;
-            bottom: 30%;
-            right: 8%;
-            animation: floatShape 8s ease-in-out 0.5s infinite, fadeInShape 2s 0.6s forwards;
-            border-color: rgba(0, 206, 201, 0.25);
-            border-radius: 50%;
-        }
-        .hero-shapes .shape-5 {
-            width: 50px;
-            height: 50px;
-            top: 50%;
-            left: 50%;
-            animation: floatShape 14s ease-in-out 3s infinite, fadeInShape 2s 1.2s forwards;
-            border-color: rgba(253, 121, 168, 0.15);
-            transform: rotate(30deg);
-        }
-        .hero-shapes .shape-6 {
-            width: 20px;
-            height: 20px;
-            top: 10%;
-            left: 40%;
-            animation: floatShape 9s ease-in-out 1.5s infinite, fadeInShape 2s 0.9s forwards;
-            border-color: rgba(108, 92, 231, 0.3);
-            border-radius: 50%;
-        }
-        @keyframes floatShape {
-            0%, 100% { transform: translateY(0) rotate(0deg); }
-            25% { transform: translateY(-20px) rotate(90deg); }
-            50% { transform: translateY(10px) rotate(180deg); }
-            75% { transform: translateY(-15px) rotate(270deg); }
-        }
-        @keyframes fadeInShape {
-            to { opacity: 1; }
-        }
-
-        /* ===== Subtle Grid Overlay ===== */
-        .hero-grid {
-            position: absolute;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            z-index: 0;
-            pointer-events: none;
-            background-image:
-                linear-gradient(rgba(108, 92, 231, 0.03) 1px, transparent 1px),
-                linear-gradient(90deg, rgba(108, 92, 231, 0.03) 1px, transparent 1px);
-            background-size: 60px 60px;
-            opacity: 0;
-            animation: gridFadeIn 2s 0.3s forwards;
-        }
-        @keyframes gridFadeIn {
-            to { opacity: 1; }
-        }
-
-        .hero-badge {
-            display: inline-block;
-            padding: 0.4rem 1.2rem;
-            border: 1px solid var(--border-color);
-            border-radius: 100px;
-            font-size: 0.75rem;
-            color: var(--text-secondary);
-            letter-spacing: 0.1em;
-            text-transform: uppercase;
-            margin-bottom: 2rem;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-
-        .hero-name {
-            font-size: clamp(3rem, 8vw, 5.5rem);
-            font-weight: 800;
-            line-height: 1.1;
-            margin-bottom: 1rem;
-            opacity: 0;
-            transform: translateY(30px);
-            position: relative;
-        }
-        .hero-name::before {
-            content: '';
-            position: absolute;
-            top: 50%;
-            left: 50%;
-            width: 120%;
-            height: 120%;
-            transform: translate(-50%, -50%);
-            background: radial-gradient(ellipse at center, rgba(108, 92, 231, 0.15) 0%, transparent 70%);
-            pointer-events: none;
-            animation: spotlight 4s ease-in-out infinite;
-        }
-        @keyframes spotlight {
-            0%, 100% { opacity: 0.5; transform: translate(-50%, -50%) scale(1); }
-            50% { opacity: 1; transform: translate(-50%, -50%) scale(1.1); }
-        }
-        .hero-name .gradient-text {
-            background: linear-gradient(135deg, #6c5ce7, #00cec9, #fd79a8, #6c5ce7);
-            background-size: 300% 300%;
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            animation: gradientShift 6s ease-in-out infinite;
-        }
-        @keyframes gradientShift {
-            0% { background-position: 0% 50%; }
-            50% { background-position: 100% 50%; }
-            100% { background-position: 0% 50%; }
-        }
-
-        .hero-title {
-            font-size: clamp(1rem, 2vw, 1.3rem);
-            color: var(--text-secondary);
-            font-weight: 400;
-            margin-bottom: 0.5rem;
-            min-height: 1.8em;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        .hero-title .typing-cursor {
-            display: inline-block;
-            width: 2px;
-            height: 1.2em;
-            background: var(--accent-2);
-            margin-left: 4px;
-            vertical-align: text-bottom;
-            animation: blink 0.8s step-end infinite;
-        }
-        @keyframes blink {
-            50% { opacity: 0; }
-        }
-
-        .hero-subtitle {
-            font-size: 1rem;
-            color: var(--text-muted);
-            margin-top: 0.5rem;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        .hero-subtitle a {
-            color: var(--accent-2);
-            text-decoration: none;
-            transition: color 0.3s;
-            display: inline-flex;
-            align-items: center;
-        }
-        .hero-subtitle a:hover {
-            color: var(--accent-1);
-        }
-
-        .hero-cta {
-            margin-top: 2.5rem;
-            display: flex;
-            gap: 1rem;
-            justify-content: center;
-            flex-wrap: wrap;
-            opacity: 0;
-            transform: translateY(20px);
-        }
-        .hero-cta .btn {
-            padding: 0.8rem 2rem;
-            border-radius: 50px;
-            font-size: 0.9rem;
-            font-weight: 600;
-            text-decoration: none;
-            transition: all 0.3s ease;
-            display: inline-flex;
-            align-items: center;
-            gap: 0.5rem;
-            border: none;
-            cursor: pointer;
-            font-family: var(--font-sans);
-        }
-        .hero-cta .btn-primary {
-            background: var(--accent-gradient);
-            color: #fff;
-            box-shadow: 0 4px 20px var(--glow-purple);
-        }
-        .hero-cta .btn-primary:hover {
-            transform: translateY(-2px);
-            box-shadow: 0 8px 30px var(--glow-purple);
-        }
-        .hero-cta .btn-outline {
-            background: transparent;
-            color: var(--text-primary);
-            border: 1px solid var(--border-color);
-        }
-        .hero-cta .btn-outline:hover {
-            border-color: var(--accent-1);
-            background: rgba(108, 92, 231, 0.1);
-            transform: translateY(-2px);
-        }
-
-        .hero-scroll-indicator {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            z-index: 1;
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            gap: 0.5rem;
-            color: var(--text-muted);
-            font-size: 0.7rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            opacity: 0;
-        }
-        .scroll-line {
-            width: 1px;
-            height: 40px;
-            background: linear-gradient(to bottom, var(--accent-1), transparent);
-            animation: scrollPulse 2s ease-in-out infinite;
-        }
-        @keyframes scrollPulse {
-            0%,
-            100% {
-                opacity: 0.3;
-                transform: scaleY(0.5);
-            }
-            50% {
-                opacity: 1;
-                transform: scaleY(1);
-            }
-        }
-
-        /* ===================== Sections Common ===================== */
-        section {
-            padding: 6rem 2rem;
-            position: relative;
-        }
-        .section-container {
-            max-width: 1100px;
-            margin: 0 auto;
-        }
-
-        .section-header {
-            text-align: center;
-            margin-bottom: 4rem;
-        }
-        .section-label {
-            display: inline-block;
-            font-size: 0.7rem;
-            letter-spacing: 0.15em;
-            text-transform: uppercase;
-            color: var(--accent-2);
-            font-weight: 600;
-            margin-bottom: 0.8rem;
-            font-family: var(--font-mono);
-        }
-        .section-title {
-            font-size: clamp(2rem, 4vw, 2.8rem);
-            font-weight: 700;
-            margin-bottom: 0.8rem;
-        }
-        .section-desc {
-            color: var(--text-secondary);
-            max-width: 600px;
-            margin: 0 auto;
-            font-size: 1rem;
-        }
-
-        /* ===================== About ===================== */
-        #about {
-            background: rgba(18, 18, 26, 0.6);
-        }
-        .about-grid {
-            display: grid;
-            grid-template-columns: 1fr 1.5fr;
-            gap: 2rem;
-            align-items: center;
-        }
-        .about-avatar-frame {
-            position: relative;
-            width: 100%;
-            max-width: 200px;
-            margin: 0 auto;
-        }
-        .about-avatar-frame .avatar-glow {
-            position: absolute;
-            top: -10px;
-            left: -10px;
-            right: -10px;
-            bottom: -10px;
-            border-radius: 50%;
-            background: var(--accent-gradient);
-            opacity: 0.2;
-            filter: blur(30px);
-            animation: glowPulse 4s ease-in-out infinite;
-        }
-        @keyframes glowPulse {
-            0%,
-            100% {
-                opacity: 0.15;
-                transform: scale(1);
-            }
-            50% {
-                opacity: 0.3;
-                transform: scale(1.05);
-            }
-        }
-        .about-avatar {
-            width: 100%;
-            aspect-ratio: 1;
-            border-radius: 50%;
-            background: var(--bg-card);
-            border: 2px solid var(--border-color);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            font-size: 5rem;
-            position: relative;
-            overflow: hidden;
-            cursor: pointer;
-        }
-        .about-avatar .avatar-inner {
-            width: 100%;
-            height: 100%;
-            position: relative;
-            transform-style: preserve-3d;
-            transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
-        }
-        .about-avatar .avatar-inner.flipped {
-            transform: rotateY(180deg);
-        }
-        .about-avatar .avatar-front,
-        .about-avatar .avatar-back {
-            position: absolute;
-            inset: 0;
-            backface-visibility: hidden;
-            border-radius: 50%;
-            overflow: hidden;
-        }
-        .about-avatar .avatar-back {
-            transform: rotateY(180deg);
-        }
-        .about-avatar .avatar-img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            border-radius: 50%;
-            display: block;
-        }
-
-        .about-text p {
-            color: var(--text-secondary);
-            margin-bottom: 1.2rem;
-            font-size: 1rem;
-        }
-        .about-text .highlight {
-            color: var(--text-primary);
-            font-weight: 500;
-        }
-        .about-stats {
-            display: grid;
-            grid-template-columns: repeat(3, 1fr);
-            gap: 1.5rem;
-            margin-top: 2rem;
-        }
-        .about-stat {
-            text-align: center;
-            padding: 1rem;
-            border-radius: var(--radius-sm);
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            transition: transform 0.3s ease, border-color 0.3s ease;
-        }
-        .about-stat:hover {
-            transform: translateY(-4px);
-            border-color: var(--accent-1);
-        }
-        .about-stat .stat-number {
-            font-size: 1.8rem;
-            font-weight: 800;
-            background: var(--accent-gradient);
-            -webkit-background-clip: text;
-            -webkit-text-fill-color: transparent;
-            background-clip: text;
-            font-family: var(--font-mono);
-        }
-        .about-stat .stat-label {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-            margin-top: 0.2rem;
-        }
-
-        /* ===================== Research Interests ===================== */
-        .interests-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-            gap: 1.5rem;
-        }
-        .interest-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 2rem;
-            transition: all 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-
-        }
-        .interest-card:hover {
-            transform: translateY(-8px) scale(1.02);
-            border-color: var(--accent-1);
-            box-shadow: 0 12px 40px rgba(108, 92, 231, 0.15);
-        }
-        .interest-card .icon {
-            font-size: 2rem;
-            margin-bottom: 1rem;
-            display: block;
-        }
-        .interest-card .icon svg {
-            width: 2rem;
-            height: 2rem;
-            fill: none;
-            stroke: var(--accent-1);
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-        }
-        .interest-card h3 {
-            font-size: 1.1rem;
-            font-weight: 600;
-            margin-bottom: 0.5rem;
-        }
-        .interest-card p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* ===================== Publications ===================== */
-        #publications {
-        }
-
-        .publication-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1rem;
-        }
-        .pub-item {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 1.5rem;
-            transition: all 0.3s ease;
-        }
-        .pub-item:hover {
-            border-color: var(--accent-1);
-            background: rgba(108, 92, 231, 0.05);
-            transform: translateX(4px);
-        }
-        .pub-item .pub-authors {
-            font-size: 0.8rem;
-            color: var(--text-muted);
-            margin-bottom: 0.3rem;
-            font-family: var(--font-mono);
-        }
-        .pub-item .pub-authors strong {
-            color: var(--accent-2);
-        }
-        .pub-item .pub-title {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.3rem;
-            line-height: 1.4;
-        }
-        .pub-item .pub-title a {
-            color: var(--text-primary);
-            text-decoration: none;
-            transition: color 0.3s;
-        }
-        .pub-item .pub-title a:hover {
-            color: var(--accent-2);
-        }
-        .pub-item .pub-journal {
-            font-size: 0.8rem;
-            color: var(--text-secondary);
-        }
-        .pub-item .pub-journal em {
-            font-style: italic;
-        }
-        .pub-item .pub-tag {
-            display: inline-block;
-            padding: 0.15rem 0.6rem;
-            border-radius: 4px;
-            font-size: 0.65rem;
-            font-weight: 600;
-            margin-right: 0.4rem;
-            margin-top: 0.4rem;
-            text-transform: uppercase;
-            letter-spacing: 0.05em;
-            font-family: var(--font-mono);
-        }
-        .pub-tag.journal {
-            background: rgba(0, 206, 201, 0.15);
-            color: var(--accent-2);
-        }
-        .pub-tag.conference {
-            background: rgba(108, 92, 231, 0.15);
-            color: var(--accent-1);
-        }
-        .pub-tag.preprint {
-            background: rgba(253, 121, 168, 0.15);
-            color: var(--accent-3);
-        }
-
-        .pub-filter {
-            display: flex;
-            gap: 0.8rem;
-            justify-content: center;
-            margin-bottom: 2rem;
-            flex-wrap: wrap;
-        }
-        .pub-filter button {
-            padding: 0.4rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.8rem;
-            font-weight: 500;
-            border: 1px solid var(--border-color);
-            background: transparent;
-            color: var(--text-secondary);
-            cursor: pointer;
-            transition: all 0.3s ease;
-            font-family: var(--font-sans);
-        }
-        .pub-filter button.active,
-        .pub-filter button:hover {
-            border-color: var(--accent-1);
-            background: rgba(108, 92, 231, 0.1);
-            color: var(--text-primary);
-        }
-
-        /* ===================== Experience ===================== */
-        .timeline {
-            position: relative;
-            padding-left: 3rem;
-        }
-        .timeline::before {
-            content: '';
-            position: absolute;
-            left: 8px;
-            top: 0;
-            bottom: 0;
-            width: 2px;
-            background: linear-gradient(to bottom, var(--accent-1), var(--accent-2), transparent);
-        }
-        .timeline-item {
-            position: relative;
-            margin-bottom: 2.5rem;
-        }
-        .timeline-item:last-child {
-            margin-bottom: 0;
-        }
-        .timeline-item .dot {
-            position: absolute;
-            left: -1.6rem;
-            top: 4px;
-            width: 18px;
-            height: 18px;
-            border-radius: 50%;
-            background: var(--bg-secondary);
-            border: 2px solid var(--accent-1);
-            display: flex;
-            align-items: center;
-            justify-content: center;
-        }
-        .timeline-item .dot::after {
-            content: '';
-            width: 6px;
-            height: 6px;
-            border-radius: 50%;
-            background: var(--accent-1);
-        }
-        .timeline-item .exp-header {
-            display: flex;
-            justify-content: space-between;
-            align-items: flex-start;
-            flex-wrap: wrap;
-            gap: 0.5rem;
-            margin-bottom: 0.5rem;
-        }
-        .timeline-item .exp-role {
-            font-size: 1.1rem;
-            font-weight: 600;
-        }
-        .timeline-item .exp-date {
-            font-size: 0.8rem;
-            color: var(--accent-2);
-            font-family: var(--font-mono);
-            white-space: nowrap;
-        }
-        .timeline-item .exp-org {
-            font-size: 0.9rem;
-            color: var(--text-secondary);
-            margin-bottom: 0.5rem;
-        }
-        .timeline-item .exp-desc {
-            font-size: 0.85rem;
-            color: var(--text-muted);
-            line-height: 1.7;
-        }
-
-        /* ===================== Honors ===================== */
-        .honors-grid {
-            display: grid;
-            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
-            gap: 1rem;
-        }
-        .honor-card {
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            border-radius: var(--radius);
-            padding: 1.2rem 1.5rem;
-            display: flex;
-            align-items: center;
-            gap: 1rem;
-            transition: all 0.3s ease;
-        }
-        .honor-card:hover {
-            border-color: var(--accent-1);
-            transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(108, 92, 231, 0.1);
-        }
-        .honor-card .honor-icon {
-            font-size: 1.5rem;
-            flex-shrink: 0;
-        }
-        .honor-card .honor-icon svg {
-            width: 1.5rem;
-            height: 1.5rem;
-            fill: none;
-            stroke: var(--accent-1);
-            stroke-width: 1.5;
-            stroke-linecap: round;
-            stroke-linejoin: round;
-            display: block;
-        }
-        .honor-card .honor-info h4 {
-            font-size: 0.9rem;
-            font-weight: 600;
-        }
-        .honor-card .honor-info span {
-            font-size: 0.78rem;
-            color: var(--text-muted);
-        }
-        .honor-card .honor-year {
-            margin-left: auto;
-            font-size: 0.75rem;
-            color: var(--accent-2);
-            font-family: var(--font-mono);
-            flex-shrink: 0;
-        }
-
-        /* ===================== Skills ===================== */
-        #skills {
-        }
-        .skills-cloud {
-            display: flex;
-            flex-wrap: wrap;
-            gap: 0.8rem;
-            justify-content: center;
-            max-width: 700px;
-            margin: 0 auto;
-        }
-        .skill-tag {
-            padding: 0.5rem 1.2rem;
-            border-radius: 50px;
-            font-size: 0.85rem;
-            font-weight: 500;
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            color: var(--text-secondary);
-            transition: all 0.3s ease;
-            cursor: default;
-        }
-        .skill-tag:hover {
-            border-color: var(--accent-1);
-            color: var(--accent-2);
-            transform: scale(1.08);
-            box-shadow: 0 0 20px var(--glow-purple);
-        }
-
-        /* ===================== Others Gallery ===================== */
-        .others-list {
-            display: flex;
-            flex-direction: column;
-            gap: 1.5rem;
-        }
-        .others-list .others-item {
-            display: flex;
-            gap: 1.5rem;
-            align-items: center;
-            border-radius: var(--radius);
-            background: var(--bg-card);
-            border: 1px solid var(--border-color);
-            padding: 1rem;
-            transition: all 0.3s ease;
-            opacity: 0;
-            transform: translateX(-20px);
-        }
-        .others-list .others-item:hover {
-            border-color: var(--accent-1);
-            box-shadow: 0 8px 30px rgba(108, 92, 231, 0.1);
-            transform: translateX(4px);
-        }
-        .others-list .others-item .others-image {
-            flex-shrink: 0;
-            width: 200px;
-            height: 150px;
-            border-radius: var(--radius-sm);
-            overflow: hidden;
-        }
-        .others-list .others-item .others-image img {
-            width: 100%;
-            height: 100%;
-            object-fit: cover;
-            display: block;
-        }
-        .others-list .others-item .others-text {
-            flex: 1;
-        }
-        .others-list .others-item .others-text h4 {
-            font-size: 1rem;
-            font-weight: 600;
-            margin-bottom: 0.4rem;
-        }
-        .others-list .others-item .others-text p {
-            font-size: 0.85rem;
-            color: var(--text-secondary);
-            line-height: 1.6;
-        }
-
-        /* ===================== Lightbox ===================== */
-        .lightbox-overlay {
-            display: none;
-            position: fixed;
-            inset: 0;
-            z-index: 9999;
-            background: rgba(0,0,0,0.92);
-            backdrop-filter: blur(8px);
-            justify-content: center;
-            align-items: center;
-            cursor: zoom-out;
-            padding: 2rem;
-        }
-        .lightbox-overlay.active {
-            display: flex;
-        }
-        .lightbox-overlay img {
-            max-width: 90vw;
-            max-height: 90vh;
-            object-fit: contain;
-            border-radius: 8px;
-            box-shadow: 0 20px 60px rgba(0,0,0,0.5);
-            animation: lightboxIn 0.3s ease;
-        }
-        @keyframes lightboxIn {
-            from { opacity: 0; transform: scale(0.9); }
-            to   { opacity: 1; transform: scale(1); }
-        }
-        .lightbox-overlay .lightbox-close {
-            position: absolute;
-            top: 1.5rem;
-            right: 2rem;
-            width: 40px;
-            height: 40px;
-            background: rgba(255,255,255,0.1);
-            border-radius: 50%;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            color: #fff;
-            font-size: 1.5rem;
-            cursor: pointer;
-            transition: background 0.3s;
-            border: none;
-        }
-        .lightbox-overlay .lightbox-close:hover {
-            background: rgba(255,255,255,0.25);
-        }
-        .lightbox-nav {
-            position: absolute;
-            top: 50%;
-            transform: translateY(-50%);
-            width: 48px;
-            height: 48px;
-            border-radius: 50%;
-            background: rgba(255,255,255,0.08);
-            border: 1px solid rgba(255,255,255,0.15);
-            color: #fff;
-            font-size: 1.8rem;
-            display: flex;
-            align-items: center;
-            justify-content: center;
-            cursor: pointer;
-            z-index: 10;
-            transition: all 0.3s;
-        }
-        .lightbox-nav:hover {
-            background: rgba(255,255,255,0.2);
-            border-color: var(--accent-1);
-        }
-        .lightbox-nav.prev { left: 1.5rem; }
-        .lightbox-nav.next { right: 1.5rem; }
-        .lightbox-counter {
-            position: absolute;
-            bottom: 2rem;
-            left: 50%;
-            transform: translateX(-50%);
-            color: rgba(255,255,255,0.5);
-            font-size: 0.85rem;
-            font-family: var(--font-mono);
-            letter-spacing: 0.05em;
-        }
-        footer {
-            padding: 3rem 2rem;
-            text-align: center;
-            border-top: 1px solid var(--border-color);
-        }
-        footer .social-links {
-            display: flex;
-            justify-content: center;
-            gap: 1.5rem;
-            margin-bottom: 1.5rem;
-        }
-        footer .social-links a {
-            color: var(--text-muted);
-            font-size: 0.85rem;
-            text-decoration: none;
-            transition: color 0.3s;
-            display: flex;
-            align-items: center;
-            gap: 0.3rem;
-        }
-        footer .social-links a:hover {
-            color: var(--accent-2);
-        }
-        footer .copyright {
-            font-size: 0.75rem;
-            color: var(--text-muted);
-        }
-
-        /* ===================== Particles Canvas ===================== */
-        #particles-canvas {
-            position: fixed;
-            top: 0;
-            left: 0;
-            width: 100%;
-            height: 100%;
-            pointer-events: none;
-            z-index: 0;
-        }
-
-        /* ===================== Responsive ===================== */
-        @media (max-width: 768px) {
-            nav {
-                padding: 1rem 1.5rem;
-            }
-            nav .nav-links {
-                position: fixed;
-                top: 0;
-                right: -100%;
-                width: 70%;
-                height: 100vh;
-                background: rgba(10, 10, 15, 0.97);
-                backdrop-filter: blur(20px);
-                flex-direction: column;
-                justify-content: center;
-                gap: 2rem;
-                transition: right 0.4s cubic-bezier(0.175, 0.885, 0.32, 1.275);
-                padding: 2rem;
-            }
-            nav .nav-links.open {
-                right: 0;
-            }
-            .nav-toggle {
-                display: flex;
-                z-index: 10;
-            }
-
-            .about-grid {
-                grid-template-columns: 1fr;
-                gap: 2rem;
-            }
-            .about-avatar-frame {
-                max-width: 200px;
-            }
-            .about-stats {
-                grid-template-columns: repeat(3, 1fr);
-                gap: 0.8rem;
-            }
-            .others-list .others-item {
-                flex-direction: column;
-                align-items: flex-start;
-            }
-            .others-list .others-item .others-image {
-                width: 100%;
-                height: auto;
-                aspect-ratio: 4 / 3;
-            }
-
-            section {
-                padding: 4rem 1.2rem;
-            }
-            .timeline {
-                padding-left: 2.5rem;
-            }
-            .timeline-item .dot {
-                left: -1.2rem;
-                width: 14px;
-                height: 14px;
-            }
-
-            .hero-cta .btn {
-                padding: 0.7rem 1.5rem;
-                font-size: 0.8rem;
-            }
-        }
-
-        @media (max-width: 480px) {
-            .about-stats {
-                grid-template-columns: repeat(2, 1fr);
-            }
-            .about-stat .stat-number {
-                font-size: 1.4rem;
-            }
-        }
-
-        /* ===================== Section divider ===================== */
-        .section-divider {
-            width: 60px;
-            height: 3px;
-            background: var(--accent-gradient);
-            border-radius: 2px;
-            margin: 1rem auto 0;
-        }
-
-        /* ===================== Reduced motion ===================== */
-        @media (prefers-reduced-motion: reduce) {
-            *,
-            *::before,
-            *::after {
-                animation-duration: 0.01ms !important;
-                animation-iteration-count: 1 !important;
-                transition-duration: 0.01ms !important;
-            }
-        }
+      body { overflow: auto !important; }
+      .mobile-bar, .mobile-menu { display: none !important; }
+      .site { display: block !important; height: auto !important; overflow: visible !important; }
+      .page-panel { display: block !important; position: relative !important; flex-basis: auto !important; width: auto !important; height: auto !important; overflow: visible !important; border-left: 0 !important; }
+      .panel-tab { display: none !important; }
+      .panel-scroll { position: static !important; height: auto !important; overflow: visible !important; visibility: visible !important; opacity: 1 !important; }
+      .tab-content { max-width: none !important; padding: 28px 22px 50px !important; }
     </style>
+  </noscript>
 </head>
 <body>
+  <a class="skip-link" href="#main">Skip to content</a>
 
-    <!-- ==================== Background Canvas ==================== -->
-    <canvas id="particles-canvas"></canvas>
+  <header class="mobile-bar">
+    <a class="brand" href="#home" aria-label="Haoran Ma, home">
+      <span class="brand-mark">HM<span>26</span></span>
+    </a>
+    <button class="menu-toggle" type="button" aria-expanded="false" aria-controls="site-menu" data-menu-toggle>
+      <span>Menu</span>
+      <span class="menu-icon" aria-hidden="true"><span></span><span></span></span>
+    </button>
+  </header>
 
-    <!-- ==================== Navigation ==================== -->
-    <nav id="navbar">
-        <span class="logo">Haoran Ma</span>
-        <button class="nav-toggle" id="navToggle" aria-label="Toggle navigation">
-            <span></span><span></span><span></span>
-        </button>
-        <ul class="nav-links" id="navLinks">
-            <li><a href="#about">About</a></li>
-            <li><a href="#publications">Publications</a></li>
-            <li><a href="#presentations">Presentations</a></li>
-            <li><a href="#experience">Experience</a></li>
-            <li><a href="#honors">Honors</a></li>
-            <li><a href="#skills">Skills</a></li>
-            <li><a href="#others">Others</a></li>
-        </ul>
+  <div class="mobile-menu" id="site-menu" aria-hidden="true">
+    <nav class="mobile-nav" aria-label="Mobile navigation">
+      <a class="is-active" aria-current="page" href="#home" data-tab="home"><span>01</span>Home</a>
+      <a href="#publications" data-tab="publications"><span>02</span>Publications</a>
+      <a href="#about" data-tab="about"><span>03</span>About me</a>
+      <a href="#design" data-tab="design"><span>04</span>My works</a>
+      <a href="#contact" data-tab="contact"><span>05</span>Contact</a>
     </nav>
-
-    <!-- ==================== Hero ==================== -->
-    <section id="hero">
-        <div class="hero-grid"></div>
-        <div class="hero-shapes">
-            <div class="shape shape-1"></div>
-            <div class="shape shape-2"></div>
-            <div class="shape shape-3"></div>
-            <div class="shape shape-4"></div>
-            <div class="shape shape-5"></div>
-            <div class="shape shape-6"></div>
-        </div>
-        <div class="hero-content">
-            <div class="hero-badge">PhD Student · GeoAI · CUHK</div>
-            <h1 class="hero-name">
-                <span class="gradient-text">Haoran Ma</span>
-            </h1>
-            <div class="hero-title" id="heroTitle"></div>
-            <div class="hero-subtitle">
-                <a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&hl=zh-CN" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg>Google Scholar</a>
-                &nbsp;·&nbsp; <a href="https://www.researchgate.net/profile/Haoran-Ma-11" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>ResearchGate</a>
-                &nbsp;·&nbsp; <a href="https://github.com/MMHHRR" target="_blank"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><path d="M9 19c-5 1.5-5-2.5-7-3m14 6v-3.87a3.37 3.37 0 0 0-.94-2.61c3.14-.35 6.44-1.54 6.44-7A5.44 5.44 0 0 0 20 4.77 5.07 5.07 0 0 0 19.91 1S18.73.65 16 2.48a13.38 13.38 0 0 0-7 0C6.27.65 5.09 1 5.09 1A5.07 5.07 0 0 0 5 4.77a5.44 5.44 0 0 0-1.5 3.78c0 5.42 3.3 6.61 6.44 7A3.37 3.37 0 0 0 9 18.13V22"/></svg>GitHub</a>
-                &nbsp;·&nbsp; <a href="mailto:haoranma@link.cuhk.edu.hk"><svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle;margin-right:3px"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>Contact</a>
-            </div>
-            <div class="hero-cta">
-                <a href="#publications" class="btn btn-primary">
-                    <svg viewBox="0 0 24 24" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg>
-                    Publications
-                </a>
-                <a href="#about" class="btn btn-outline">
-                    <svg viewBox="0 0 24 24" width="16" height="16" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><circle cx="12" cy="12" r="10"/><path d="M12 16v-4M12 8h.01"/></svg>
-                    About Me
-                </a>
-            </div>
-        </div>
-        <div class="hero-scroll-indicator" id="scrollIndicator">
-            <span>Scroll</span>
-            <div class="scroll-line"></div>
-        </div>
-    </section>
-
-    <!-- ==================== About ==================== -->
-    <section id="about">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">About</div>
-                <h2 class="section-title">Who I Am</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="about-grid">
-                <div class="about-avatar-frame" data-reveal-side="left">
-                    <div class="avatar-glow"></div>
-                    <div class="about-avatar" id="avatarFlip">
-                        <div class="avatar-inner">
-                            <div class="avatar-front">
-                                <img src="avatar.jpg" alt="Haoran Ma" class="avatar-img">
-                            </div>
-                            <div class="avatar-back">
-                                <img src="cat.jpg" alt="My Cat" class="avatar-img">
-                            </div>
-                        </div>
-                    </div>
-                </div>
-                <div class="about-text" data-reveal-side="right">
-                    <p>
-                        My name is  <span class="highlight">Haoran Ma</span>. I'm pursuing a doctoral degree in
-                        <span class="highlight">Earth System and Geoinformation Science</span>
-                        at the <span class="highlight">Institute of Space and Earth Information Science (ISEIS)</span> of the <span class="highlight">Chinese University of Hong Kong (CUHK)</span>.
-                        My research interests include <span class="highlight">GeoAI</span>,
-                        <span class="highlight">environmental health</span>,
-                        <span class="highlight">human mobility</span>, and
-                        <span class="highlight">Vision-Language Models (VLM)</span>.
-                    </p>
-                    <div class="about-stats">
-                        <div class="about-stat">
-                            <div class="stat-number" data-count="347">0</div>
-                            <div class="stat-label">Citation</div>
-                        </div>
-                        <div class="about-stat">
-                            <div class="stat-number" data-count="22">0</div>
-                            <div class="stat-label">Publications</div>
-                        </div>
-                        <div class="about-stat">
-                            <div class="stat-number" data-count="4">0</div>
-                            <div class="stat-label">Years of Research</div>
-                        </div>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Publications ==================== -->
-    <section id="publications">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">Research Output</div>
-                <h2 class="section-title">Publications</h2>
-                <p class="section-desc">Peer-reviewed journal articles, conference papers, and preprints</p>
-                <div class="section-divider"></div>
-            </div>
-
-            <div class="pub-filter">
-                <button class="active" data-filter="all">All</button>
-                <button data-filter="journal">Journal</button>
-                <button data-filter="conference">Conference</button>
-                <button data-filter="preprint">Preprint</button>
-            </div>
-
-            <div class="publication-list" id="pubList">
-                <!-- Journal -->
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, & Kwan, M. (2026)</div>
-                    <div class="pub-title"><a href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank">How Human Mobility Shapes Daily Exposure to Greenspaces: A Systematic Review</a></div>
-                    <div class="pub-journal"><em>Environmental Research</em>, (290), 123397</div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>*, Zhou, Z., & Wang, Y. (2025)</div>
-                    <div class="pub-title"><a href="https://doi.org/10.1038/s40494-025-02162-3" target="_blank">Digital preservation and development of architectural heritage from a virtual perspective: a systematic review</a></div>
-                    <div class="pub-journal"><em>npj Heritage Science</em>, (13), 594</div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, & Kwan, M. (2025)</div>
-                    <div class="pub-title"><a href="https://journals.sagepub.com/doi/abs/10.1177/00139165251381467" target="_blank">Seasonal Variations in the Restorative Quality Of Campus Landscapes: A Machine Learning Approach Using Crowdsourced Data</a></div>
-                    <div class="pub-journal"><em>Environment and Behavior</em></div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Zhang, Y., Cui, Y., Kwan, M. & Cai, J. (2025)</div>
-                    <div class="pub-title"><a href="https://journals.sagepub.com/doi/abs/10.1177/23998083251362610" target="_blank">Perceived distance to greenery affects psychological restoration</a></div>
-                    <div class="pub-journal"><em>Environment and Planning B: Urban Analytics and City Science</em></div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Li, J. & Ye, X. (2025)</div>
-                    <div class="pub-title"><a href="https://doi.org/10.1016/j.cities.2025.105939" target="_blank">Deep learning meets urban design: Assessing streetscape aesthetic and design quality through AI and cluster analysis</a></div>
-                    <div class="pub-journal"><em>Cities</em>, (162), 105939</div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Zhang, Y., Liu, P., Zhang, F., & Zhu, P. (2024)</div>
-                    <div class="pub-title"><a href="https://doi.org/10.1016/j.landurbplan.2024.105171" target="_blank">How does spatial structure affect psychological restoration? A method based on Graph Neural Networks and Street View Imagery</a></div>
-                    <div class="pub-journal"><em>Landscape and Urban Planning</em>, (251), 105171</div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <div class="pub-item" data-type="journal">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Xu, Q., & Zhang, Y. (2023)</div>
-                    <div class="pub-title"><a href="https://doi.org/10.1016/j.ufug.2023.128087" target="_blank">High or low? exploring the restorative effects of visual levels on campus spaces using machine learning and street view imagery</a></div>
-                    <div class="pub-journal"><em>Urban Forestry & Urban Greening</em>, 128087</div>
-                    <span class="pub-tag journal">Journal</span>
-                </div>
-
-                <!-- Conference -->
-                <div class="pub-item" data-type="conference">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Wu, D. & Zhang, K. (2026)</div>
-                    <div class="pub-title"><a href="https://papers.cumincad.org/data/works/att/caadria2026_557.pdf" target="_blank">A natural language processing-based approach: mapping human perception by understanding deep semantic features in street view images</a></div>
-                    <div class="pub-journal">CAADRIA 2026</div>
-                    <span class="pub-tag conference">Conference</span>
-                </div>
-
-                <div class="pub-item" data-type="conference">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Zhang, K. & Cai, J. (2025)</div>
-                    <div class="pub-title"><a href="https://www.researchgate.net/profile/Haoran-Ma-11/publication/394081662" target="_blank">Navigating Heat Exposure: Simulation of Route Planning Based on Visual Language Model Agents</a></div>
-                    <div class="pub-journal">ACADIA 2025</div>
-                    <span class="pub-tag conference">Conference</span>
-                </div>
-
-                <div class="pub-item" data-type="conference">
-                    <div class="pub-authors"><strong>Ma, H.</strong>, Zheng, H. (2024)</div>
-                    <div class="pub-title"><a href="https://link.springer.com/chapter/10.1007/978-981-99-8405-3_3" target="_blank">Text Semantics to Image Generation: A Method of Building Facades Design Based on Stable Diffusion Model</a></div>
-                    <div class="pub-journal">CDRF 2023, Springer</div>
-                    <span class="pub-tag conference">Conference</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Presentations ==================== -->
-    <section id="presentations" style="background: rgba(18, 18, 26, 0.6);">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">Presentations</div>
-                <h2 class="section-title">Presentations</h2>
-                <p class="section-desc">Conference talks and academic presentations</p>
-                <div class="section-divider"></div>
-            </div>
-            <div class="publication-list">
-                <div class="pub-item">
-                    <div class="pub-title">Simulating Daily Greenspace Exposure: A Large Language Model Agent-Based Approach</div>
-                    <div class="pub-journal">The 3rd International Conference on Urban Science and Intelligence, Bali, Indonesia</div>
-                    <div class="pub-authors" style="color:var(--accent-2);font-family:var(--font-mono);font-size:0.78rem;margin-top:0.4rem;">Aug 2025</div>
-                </div>
-                <div class="pub-item">
-                    <div class="pub-title">Navigating Heat Exposure: Simulation of Route Planning Based on Visual Language Model Agents</div>
-                    <div class="pub-journal">The Fifth International Conference of Urban Climate and Urban Design, Chongqing, China</div>
-                    <div class="pub-authors" style="color:var(--accent-2);font-family:var(--font-mono);font-size:0.78rem;margin-top:0.4rem;">Jun 2025</div>
-                </div>
-                <div class="pub-item">
-                    <div class="pub-title">A natural language processing-based approach: mapping human perception by understanding deep semantic features in street view images</div>
-                    <div class="pub-journal">Academic Annual Conference of the Geographical Society of China, Hangzhou, China</div>
-                    <div class="pub-authors" style="color:var(--accent-2);font-family:var(--font-mono);font-size:0.78rem;margin-top:0.4rem;">Mar 2025</div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Experience ==================== -->
-    <section id="experience">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">Career</div>
-                <h2 class="section-title">Experience</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="timeline">
-                <div class="timeline-item">
-                    <div class="dot"></div>
-                    <div class="exp-header">
-                        <span class="exp-role">PhD Student</span>
-                        <span class="exp-date">Aug 2025 – Present</span>
-                    </div>
-                    <div class="exp-org">Institute of Space and Earth Information Science, CUHK</div>
-                    <div class="exp-desc">
-                        Researching GeoAI, environmental psychology, green exposure, inequality, and LLM-based agent models.
-                        Supervised by Prof. Mei-Po Kwan.
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="dot"></div>
-                    <div class="exp-header">
-                        <span class="exp-role">Research Assistant</span>
-                        <span class="exp-date">Sep 2024 – Jul 2025</span>
-                    </div>
-                    <div class="exp-org">Institute of Space and Earth Information Science, CUHK</div>
-                    <div class="exp-desc">
-                        Studied urban noise exposure inequality, green space exposure, and health.
-                        Responsible for paper writing, data visualization, and data analysis.
-                    </div>
-                </div>
-
-                <div class="timeline-item">
-                    <div class="dot"></div>
-                    <div class="exp-header">
-                        <span class="exp-role">Visiting Student</span>
-                        <span class="exp-date">Jul 2023 – Sep 2023</span>
-                    </div>
-                    <div class="exp-org">Machine Intelligence Lab, Westlake University</div>
-                    <div class="exp-desc">
-                        Used LLM and VLM as sensing ends for robotic arm control.
-                        Corresponded for robot arm simulation environment and VLM code project.
-                    </div>
-                </div>
-
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Honors ==================== -->
-    <section id="honors" style="background: rgba(18, 18, 26, 0.6);">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">Recognition</div>
-                <h2 class="section-title">Honors & Awards</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="honors-grid">
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg></span>
-                    <div class="honor-info">
-                        <h4>China National Scholarship</h4>
-                        <span>Highest national scholarship for outstanding students</span>
-                    </div>
-                    <span class="honor-year">2023</span>
-                </div>
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg></span>
-                    <div class="honor-info">
-                        <h4>China National Scholarship</h4>
-                        <span>National scholarship for undergraduate excellence</span>
-                    </div>
-                    <span class="honor-year">2021</span>
-                </div>
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20"/><path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z"/></svg></span>
-                    <div class="honor-info">
-                        <h4>China Encouragement Scholarship</h4>
-                        <span>National encouragement award</span>
-                    </div>
-                    <span class="honor-year">2019</span>
-                </div>
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-                    <div class="honor-info">
-                        <h4>Jiangnan University Academic Scholarship</h4>
-                        <span>First Class</span>
-                    </div>
-                    <span class="honor-year">2022</span>
-                </div>
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg></span>
-                    <div class="honor-info">
-                        <h4>Chongqing University Academic Scholarship</h4>
-                        <span>First Class</span>
-                    </div>
-                    <span class="honor-year">2017, 2019</span>
-                </div>
-                <!-- Competitions -->
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><polygon points="12 2 15.09 8.26 22 9.27 17 14.14 18.18 21.02 12 17.77 5.82 21.02 7 14.14 2 9.27 8.91 8.26 12 2"/></svg></span>
-                    <div class="honor-info">
-                        <h4>National University Digital Art Design Competition</h4>
-                        <span>First Prize</span>
-                    </div>
-                    <span class="honor-year">2022</span>
-                </div>
-                <div class="honor-card">
-                    <span class="honor-icon"><svg viewBox="0 0 24 24"><path d="M6 9H4.5a2.5 2.5 0 0 1 0-5H6"/><path d="M18 9h1.5a2.5 2.5 0 0 0 0-5H18"/><path d="M4 22h16"/><path d="M10 14.66V17c0 .55-.45 1-1 1H7a1 1 0 0 1-1-1v-2"/><path d="M14 14.66V17c0 .55.45 1 1 1h2a1 1 0 0 0 1-1v-2"/><path d="M12 2v7m0 0a4 4 0 0 0 4-4M12 9a4 4 0 0 1-4-4"/></svg></span>
-                    <div class="honor-info">
-                        <h4>The 9th China Colleges and Universities Design Competition</h4>
-                        <span>First Prize</span>
-                    </div>
-                    <span class="honor-year">2022</span>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Skills ==================== -->
-    <section id="skills">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">Expertise</div>
-                <h2 class="section-title">Tools & Skills</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="skills-cloud" id="skillsCloud">
-                <span class="skill-tag">Python</span>
-                <span class="skill-tag">GeoAI</span>
-                <span class="skill-tag">Deep Learning</span>
-                <span class="skill-tag">LLM / VLM</span>
-                <span class="skill-tag">Computer Vision</span>
-                <span class="skill-tag">NLP</span>
-                <span class="skill-tag">ArcGIS</span>
-                <span class="skill-tag">Figma</span>
-                <span class="skill-tag">LaTeX</span>
-                <span class="skill-tag">Markdown</span>
-                <span class="skill-tag">AutoCAD</span>
-                <span class="skill-tag">Rhino</span>
-                <span class="skill-tag">PyTorch</span>
-                <span class="skill-tag">GNN</span>
-                <span class="skill-tag">Street View Imagery</span>
-                <span class="skill-tag">Spatial Analysis</span>
-                <span class="skill-tag">Data Visualization</span>
-                <span class="skill-tag">Research Design</span>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Others ==================== -->
-    <section id="others" style="background: rgba(18, 18, 26, 0.6);">
-        <div class="section-container">
-            <div class="section-header" data-reveal>
-                <div class="section-label">Moments</div>
-                <h2 class="section-title">Others</h2>
-                <div class="section-divider"></div>
-            </div>
-            <div class="others-list" id="othersList">
-                <div class="others-item">
-                    <div class="others-image">
-                        <img src="IMG_20260321_205424.jpg" alt="AAG 2026 Group Photo">
-                    </div>
-                    <div class="others-text">
-                        <h4>AAG 2026, San Francisco</h4>
-                        <p>Symposium group photo at the American Association of Geographers (AAG) Annual Meeting 2026. Great discussions on GeoAI and urban sustainability with colleagues from around the world.</p>
-                    </div>
-                </div>
-                <!-- Hidden images for AAG lightbox -->
-                <div class="others-item" style="display:none">
-                    <div class="others-image">
-                        <img src="mmexport1774123899007.jpg" alt="Conference Presentation">
-                    </div>
-                </div>
-                <div class="others-item" style="display:none">
-                    <div class="others-image">
-                        <img src="mmexport1774124042109.jpg" alt="Panel Discussion">
-                    </div>
-                </div>
-                <div class="others-item" style="display:none">
-                    <div class="others-image">
-                        <img src="mmexport1774072418189.jpg" alt="Conference Moments">
-                    </div>
-                </div>
-                <!-- IGHRN Workshop -->
-                <div class="others-item">
-                    <div class="others-image">
-                        <img src="021.jpg" alt="IGHRN Workshop Group Photo">
-                    </div>
-                    <div class="others-text">
-                        <h4>2025 IGHRN Workshop, CUHK</h4>
-                        <p>2025 International Geospatial Health Research Network Workshop (IGHRN Workshop 2025) hosted at the Institute of Space and Earth Information Science (ISEIS), The Chinese University of Hong Kong. Collaborative discussions on geospatial health research and global partnerships.</p>
-                    </div>
-                </div>
-                <!-- Hidden images for IGHRN lightbox -->
-                <div class="others-item" style="display:none">
-                    <div class="others-image">
-                        <img src="022.jpg" alt="IGHRN Workshop Discussion">
-                    </div>
-                </div>
-                <div class="others-item" style="display:none">
-                    <div class="others-image">
-                        <img src="023.jpg" alt="IGHRN Workshop Group">
-                    </div>
-                </div>
-            </div>
-        </div>
-    </section>
-
-    <!-- ==================== Lightbox ==================== -->
-    <div class="lightbox-overlay" id="lightbox">
-        <button class="lightbox-close" id="lightboxClose">&times;</button>
-        <button class="lightbox-nav prev" id="lbPrev">&#8249;</button>
-        <img src="" alt="" id="lightboxImg">
-        <button class="lightbox-nav next" id="lbNext">&#8250;</button>
-        <div class="lightbox-counter" id="lbCounter"></div>
+    <div class="mobile-menu-foot">
+      <p><a href="mailto:haoranma@link.cuhk.edu.hk">Email ↗</a><br>Shatin, Hong Kong SAR</p>
+      <p><a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&amp;hl=en">Scholar ↗</a><br><a href="https://www.researchgate.net/profile/Haoran-Ma-11">ResearchGate ↗</a></p>
     </div>
+  </div>
 
-    <!-- ==================== Footer ==================== -->
-    <footer>
-        <div class="social-links">
-            <a href="mailto:haoranma@link.cuhk.edu.hk">
-                <svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><rect x="2" y="4" width="20" height="16" rx="2"/><path d="M22 4l-10 8L2 4"/></svg>
-                Email
-            </a>
-            <a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&hl=zh-CN" target="_blank">
-                <svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><circle cx="12" cy="8" r="5"/><path d="M8 21l4-3 4 3V12H8z"/></svg>
-                Google Scholar
-            </a>
-            <a href="https://www.researchgate.net/profile/Haoran-Ma-11" target="_blank">
-                <svg viewBox="0 0 24 24" width="14" height="14" style="fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;vertical-align:middle"><path d="M22 10v6M2 10l10-5 10 5-10 5z"/><path d="M6 12v5c3 3 9 3 12 0v-5"/></svg>
-                ResearchGate
-            </a>
+  <main class="site" id="main" tabindex="-1">
+    <section class="page-panel is-active" id="home" data-panel="home" aria-labelledby="tab-home">
+      <a class="panel-tab" id="tab-home" href="#home" data-tab="home" aria-current="page">
+        <span class="tab-number">01</span>
+        <span class="tab-text">Home</span>
+      </a>
+      <div class="panel-scroll" tabindex="0">
+        <div class="tab-content">
+          <header class="about-hero reveal">
+            <div class="about-hero-main">
+              <h1 class="about-name">Haoran Ma</h1>
+              <p class="about-bio">I’m pursuing a doctoral degree in the Earth System and Geoinformation Science program at The Chinese University of Hong Kong. My research interests include GeoAI, environmental health, human mobility, and LLM.</p>
+              <div class="about-links">
+                <a href="mailto:haoranma@link.cuhk.edu.hk">Email ↗</a>
+                <a href="assets/Haoran_Ma_CV_202612.pdf" target="_blank" rel="noopener">CV ↗</a>
+                <a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a>
+                <a href="https://www.researchgate.net/profile/Haoran-Ma-11" target="_blank" rel="noopener">ResearchGate ↗</a>
+              </div>
+            </div>
+            <figure class="about-portrait">
+              <img src="assets/img/portrait.webp" width="1200" height="1200" alt="Portrait of Haoran Ma against a coastal city skyline." fetchpriority="high">
+            </figure>
+          </header>
+
+          <section class="about-block reveal" aria-labelledby="news-title">
+            <div class="block-head">
+              <h2 id="news-title">News</h2>
+            </div>
+            <ol class="events-list">
+              <li class="event-item">
+                <span class="event-date">Dec 2026</span>
+                <div>
+                  <p class="event-name">Paper accepted at <em>Nature Communications</em> 🎉</p>
+                  <p class="event-detail"><a href="#publications">Global evidence on urban park accessibility inequalities across 1,028 cities</a></p>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Oct 2026</span>
+                <div>
+                  <p class="event-name">DaiLLM published in <em>Transactions in GIS</em></p>
+                  <p class="event-detail"><a href="https://doi.org/10.1111/tgis.70434" target="_blank" rel="noopener">An LLM agent framework for generating daily activity trajectories ↗</a></p>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Feb 2026</span>
+                <div>
+                  <p class="event-name">Review published in <em>Environmental Research</em></p>
+                  <p class="event-detail"><a href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank" rel="noopener">How human mobility shapes daily exposure to greenspaces ↗</a></p>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Aug 2025</span>
+                <div>
+                  <p class="event-name">Began doctoral studies at CUHK</p>
+                  <p class="event-detail">Institute of Space and Earth Information Science, advised by Prof. Mei-Po Kwan.</p>
+                </div>
+              </li>
+            </ol>
+          </section>
+
+          <section class="about-block reveal" aria-labelledby="events-title">
+            <div class="block-head">
+              <h2 id="events-title">Events</h2>
+            </div>
+            <ol class="events-list">
+              <li class="event-item">
+                <span class="event-date">Nov 2026</span>
+                <div>
+                  <p class="event-name">International Workshop on Geography and Sustainability: Sustainable Cities</p>
+                  <p class="event-detail">Hong Kong, China · “Large language model as urban residents for daily greenspace exposure simulation”</p>
+                  <div class="event-media" aria-label="Photos from the Hong Kong workshop">
+                    <a href="assets/img/events/hk-2026-05.webp" data-lightbox aria-label="Open the photograph with a colleague">
+                      <img src="assets/img/events/hk-2026-05.webp" width="1600" height="2055" alt="Haoran Ma with a colleague in front of the Sustainable Cities banner." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/hk-2026-02.webp" data-lightbox aria-label="Open the poster photograph">
+                      <img src="assets/img/events/hk-2026-02.webp" width="1600" height="1122" alt="Haoran Ma with a colleague in front of research posters." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/hk-2026-03.webp" data-lightbox aria-label="Open the panel discussion photograph">
+                      <img src="assets/img/events/hk-2026-03.webp" width="1600" height="1122" alt="Panel discussion at the Sustainable Cities workshop." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/hk-2026-04.webp" data-lightbox aria-label="Open the workshop photograph">
+                      <img src="assets/img/events/hk-2026-04.webp" width="1600" height="1121" alt="Haoran Ma with colleagues in front of the workshop banner." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/hk-2026-06.webp" data-lightbox aria-label="Open the second photograph with a colleague">
+                      <img src="assets/img/events/hk-2026-06.webp" width="1600" height="1122" alt="Haoran Ma with a colleague at the 2026 workshop." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/hk-2026-01.webp" data-lightbox aria-label="Open the group photograph">
+                      <img src="assets/img/events/hk-2026-01.webp" width="1160" height="868" alt="Group photograph in front of the 2026 Sustainable Cities workshop banner." loading="lazy">
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Oct 2026</span>
+                <div>
+                  <p class="event-name">The 21st Annual Conference on Geographic Information Science Theory and Methods</p>
+                  <p class="event-detail">Deqing, Zhejiang, China · “DaiLLM: an LLM agent framework for daily activity trajectories”</p>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Mar 2026</span>
+                <div>
+                  <p class="event-name">AAG Annual Meeting 2026</p>
+                  <p class="event-detail">San Francisco, CA, USA · “Navigating heat exposure: simulation of route planning based on visual language model agents”</p>
+                  <div class="event-media" aria-label="Photos from AAG 2026">
+                    <a href="assets/img/events/aag-2026-03.webp" data-lightbox aria-label="View the Hotel Nikko group photograph">
+                      <img src="assets/img/events/aag-2026-03.webp" width="1600" height="1200" alt="Group photograph in front of the Hotel Nikko San Francisco podium at AAG 2026." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/aag-2026-01.webp" data-lightbox aria-label="View the AAG group photograph">
+                      <img src="assets/img/events/aag-2026-01.webp" width="1600" height="1200" alt="Group photograph at the AAG 2026 Annual Meeting in San Francisco." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/aag-2026-02.webp" data-lightbox aria-label="View the symposium photograph">
+                      <img src="assets/img/events/aag-2026-02.webp" width="1600" height="1200" alt="Five attendees in front of the Symposium on GeoAI for Sustainable Cities and Health Research screen." loading="lazy">
+                    </a>
+                    <a href="assets/img/events/aag-2026-04.webp" data-lightbox aria-label="View the AAG dinner photograph">
+                      <img src="assets/img/events/aag-2026-04.webp" width="1600" height="1200" alt="Group dinner during the AAG 2026 Annual Meeting." loading="lazy">
+                    </a>
+                  </div>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Aug 2025</span>
+                <div>
+                  <p class="event-name">The 3rd International Conference on Urban Science and Intelligence</p>
+                  <p class="event-detail">Bali, Indonesia · “Simulating daily greenspace exposure: a large language model agent-based approach”</p>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Jun 2025</span>
+                <div>
+                  <p class="event-name">The Fifth International Conference of Urban Climate and Urban Design</p>
+                  <p class="event-detail">Chongqing, China · “Navigating heat exposure: simulation of route planning based on visual language model agents”</p>
+                </div>
+              </li>
+              <li class="event-item">
+                <span class="event-date">Mar 2025</span>
+                <div>
+                  <p class="event-name">Academic Annual Conference of the Geographical Society of China</p>
+                  <p class="event-detail">Hangzhou, China · “Mapping human perception through deep semantic features in street view images”</p>
+                </div>
+              </li>
+            </ol>
+
+          </section>
+
+          <section class="about-block reveal" aria-labelledby="selected-papers-title">
+            <div class="block-head">
+              <h2 id="selected-papers-title">Selected papers</h2>
+            </div>
+            <div class="selected-grid">
+              <article class="selected-card">
+                <a class="selected-media" href="#publications" aria-label="View the Nature Communications paper">
+                  <img src="assets/img/park-map.webp" width="2352" height="1136" alt="World map showing 15-minute urban park accessibility across 1,028 cities." fetchpriority="high">
+                </a>
+                <p class="selected-meta">Dec 2026 · <em>Nature Communications</em> · accepted <a class="proof-inline" href="assets/Nature_Communications_2026_Author_Proof.pdf" target="_blank" rel="noopener">Proof ↗<span class="sr-only"> (PDF)</span></a></p>
+                <h3><a href="#publications">Global evidence on urban park accessibility inequalities across 1,028 cities</a></h3>
+                <p class="selected-desc">A global comparison of 15-minute park access across 1,028 cities.</p>
+              </article>
+              <article class="selected-card">
+                <a class="selected-media" href="https://doi.org/10.1016/j.scib.2026.08.020" target="_blank" rel="noopener" aria-label="Read GeoAI for healthy cities">
+                  <img src="assets/img/geoai-combined.webp" width="2400" height="1350" alt="Two conceptual diagrams: GeoAI for healthy cities and future paths of GeoAI." loading="lazy">
+                </a>
+                <p class="selected-meta">Oct 2026 · <em>Science Bulletin</em></p>
+                <h3><a href="https://doi.org/10.1016/j.scib.2026.08.020" target="_blank" rel="noopener">GeoAI for healthy cities</a></h3>
+                <p class="selected-desc">A perspective on how GeoAI can connect environmental exposure, health and actionable urban knowledge.</p>
+              </article>
+              <article class="selected-card">
+                <a class="selected-media is-diagram" href="https://doi.org/10.1111/tgis.70434" target="_blank" rel="noopener" aria-label="Read DaiLLM in Transactions in GIS">
+                  <img src="assets/img/dai.webp" width="1800" height="974" alt="DaiLLM agent framework diagram." loading="lazy">
+                </a>
+                <p class="selected-meta">Oct 2026 · <em>Transactions in GIS</em></p>
+                <h3><a href="https://doi.org/10.1111/tgis.70434" target="_blank" rel="noopener">DaiLLM: an agent framework for generating daily activity trajectories</a></h3>
+                <p class="selected-desc">An LLM-based agent framework for simulating realistic daily activity trajectories.</p>
+              </article>
+              <article class="selected-card">
+                <a class="selected-media" href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank" rel="noopener" aria-label="Read the greenspace exposure review">
+                  <img src="assets/img/review-sankey.webp" width="1800" height="1049" alt="Sankey diagram of research themes in greenspace exposure literature." loading="lazy">
+                </a>
+                <p class="selected-meta">Feb 2026 · <em>Environmental Research</em></p>
+                <h3><a href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank" rel="noopener">How human mobility shapes daily exposure to greenspaces: a systematic review</a></h3>
+                <p class="selected-desc">A systematic review of how everyday movement reshapes greenspace exposure.</p>
+              </article>
+            </div>
+            <p class="about-more"><a class="text-link" href="#publications">All publications <span class="arrow" aria-hidden="true">↗</span></a></p>
+          </section>
+
+          <footer class="site-foot">
+            <span>© <span data-year>2026</span> Haoran Ma</span>
+            <span>Last updated · December 2026</span>
+          </footer>
         </div>
-        <div class="copyright">
-            &copy; 2026 Haoran Ma. Built with GSAP &middot; All rights reserved.
+      </div>
+    </section>
+
+    <section class="page-panel" id="publications" data-panel="publications" aria-labelledby="tab-publications">
+      <a class="panel-tab" id="tab-publications" href="#publications" data-tab="publications">
+        <span class="tab-number">02</span>
+        <span class="tab-text">Publications</span>
+      </a>
+      <div class="panel-scroll" tabindex="0">
+        <div class="tab-content">
+      <header class="page-head reveal">
+        <p class="panel-brand"><span class="panel-name">Haoran Ma</span></p>
+        <h1>Publications</h1>
+        <p class="lead">A record of work on urban exposure, environmental health and computational methods. Peer-reviewed articles come first, followed by conference papers and talks. Use the filters to view the list by role or format.</p>
+      </header>
+
+      <div class="pub-tools" data-filters>
+        <div class="filters" role="group" aria-label="Filter publications">
+          <button class="filter is-active" type="button" data-filter="all" aria-pressed="true" aria-label="All publications, 27 entries">All <span class="filter-count">27</span></button>
+          <button class="filter" type="button" data-filter="first" aria-pressed="false" aria-label="First author, 13 entries">First <span class="filter-count">13</span></button>
+          <button class="filter" type="button" data-filter="coauthor" aria-pressed="false" aria-label="Co-author, 9 entries">Co-author <span class="filter-count">9</span></button>
+          <button class="filter" type="button" data-filter="conference" aria-pressed="false" aria-label="Conference papers, 3 entries">Conference <span class="filter-count">3</span></button>
+          <button class="filter" type="button" data-filter="talk" aria-pressed="false" aria-label="Conference talks, 5 entries">Talks <span class="filter-count">5</span></button>
         </div>
-    </footer>
+        <p class="sr-only" id="pub-count" role="status" aria-live="polite">27 entries</p>
+      </div>
 
-    <!-- ==================== GSAP ==================== -->
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/gsap.min.js">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/ScrollTrigger.min.js">
-    </script>
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.5/TextPlugin.min.js">
-    </script>
+      <ol class="pub-list">
+        <li class="pub" id="global-parks" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2>Global evidence on urban park accessibility inequalities across 1,028 cities</h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Fang, D., Cui, Q., Zhang, K., Zhang, Y., &amp; Kwan, M.</p>
+          <p class="pub-venue"><em>Nature Communications</em>. Accepted.</p>
+          <div class="pub-foot">
+            <span class="tag">First author</span>
+            <span class="tag">Accepted</span>
+            <a class="tag tag-proof" href="assets/Nature_Communications_2026_Author_Proof.pdf" target="_blank" rel="noopener">Proof ↗<span class="sr-only"> (PDF)</span></a>
+          </div>
+        </li>
 
-    <script>
-        // ===================== Register GSAP Plugins =====================
-        gsap.registerPlugin(ScrollTrigger, TextPlugin);
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1111/tgis.70434" target="_blank" rel="noopener">DaiLLM: An agent framework based on a large language model and reinforced by AI to generate daily activity trajectories</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, &amp; Kwan, M.</p>
+          <p class="pub-venue"><em>Transactions in GIS</em>, 30(7), e70434.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1111/tgis.70434" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        // ===================== Enhanced Particles with Mouse Trail =====================
-        const canvas = document.getElementById('particles-canvas');
-        const ctx = canvas.getContext('2d');
-        let particles = [];
-        let mouseTrail = [];
-        let mouseX = 0,
-            mouseY = 0;
-        let mousePX = 0,
-            mousePY = 0;
-        let animationId;
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.scib.2026.08.020" target="_blank" rel="noopener">GeoAI for healthy cities</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, &amp; Kwan, M.</p>
+          <p class="pub-venue"><em>Science Bulletin</em>, 71, 5125–5128.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.scib.2026.08.020" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        function resizeCanvas() {
-            canvas.width = window.innerWidth;
-            canvas.height = window.innerHeight;
-        }
-        resizeCanvas();
-        window.addEventListener('resize', resizeCanvas);
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank" rel="noopener">How human mobility shapes daily exposure to greenspaces: a systematic review</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, &amp; Kwan, M.</p>
+          <p class="pub-venue"><em>Environmental Research</em>, 290, 123397.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.envres.2025.123397" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+            <span class="tag">Review</span>
+          </div>
+        </li>
 
-        class Particle {
-            constructor() {
-                this.reset();
-            }
-            reset() {
-                this.x = Math.random() * canvas.width;
-                this.y = Math.random() * canvas.height;
-                this.size = Math.random() * 2.5 + 0.5;
-                this.speedX = (Math.random() - 0.5) * 0.6;
-                this.speedY = (Math.random() - 0.5) * 0.6;
-                this.opacity = Math.random() * 0.4 + 0.1;
-                this.baseOpacity = this.opacity;
-                this.hue = 252; // purple hue
-            }
-            update() {
-                this.x += this.speedX;
-                this.y += this.speedY;
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1177/00139165251381467" target="_blank" rel="noopener">Seasonal variations in the restorative quality of campus landscapes: a machine learning approach using crowdsourced data</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, &amp; Kwan, M.</p>
+          <p class="pub-venue"><em>Environment and Behavior</em>, 58(1), 3–31.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1177/00139165251381467" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-                // Mouse repulsion
-                const dx = mouseX - this.x;
-                const dy = mouseY - this.y;
-                const dist = Math.sqrt(dx * dx + dy * dy);
-                if (dist < 200) {
-                    const force = (200 - dist) / 200 * 0.4;
-                    this.x -= dx / dist * force;
-                    this.y -= dy / dist * force;
-                    // Glow near mouse
-                    this.opacity = Math.min(1, this.baseOpacity + (1 - dist / 200) * 0.6);
-                } else {
-                    this.opacity += (this.baseOpacity - this.opacity) * 0.05;
-                }
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1007/s43762-026-00286-1" target="_blank" rel="noopener">More trees, more restorativeness? Exploring the influence of campus pedestrian space on stress recovery using street view imagery</a></h2>
+          <p class="pub-authors">Mai, S., &amp; <strong>Ma, H.*</strong></p>
+          <p class="pub-venue"><em>Computational Urban Science</em>, 6(1), 48.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1007/s43762-026-00286-1" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">Corresponding author</span>
+          </div>
+        </li>
 
-                // Trail influence
-                for (let t = 0; t < mouseTrail.length; t++) {
-                    const td = mouseTrail[t];
-                    const tdx = td.x - this.x;
-                    const tdy = td.y - this.y;
-                    const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
-                    if (tdist < 120) {
-                        const pull = (120 - tdist) / 120 * 0.02 * (1 - t / mouseTrail.length);
-                        this.x += tdx / tdist * pull;
-                        this.y += tdy / tdist * pull;
-                    }
-                }
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.landurbplan.2026.105600" target="_blank" rel="noopener">Social media big data reveals how mobility reshapes human environmental exposure inequality</a></h2>
+          <p class="pub-authors">Zhang, Y., Kwan, M., <strong>Ma, H.</strong>, Fang, L., Chen, Z., &amp; Chen, N.</p>
+          <p class="pub-venue"><em>Landscape and Urban Planning</em>, 270, 105600.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.landurbplan.2026.105600" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-                if (this.x < -10 || this.x > canvas.width + 10 ||
-                    this.y < -10 || this.y > canvas.height + 10) {
-                    this.reset();
-                }
-            }
-            draw() {
-                ctx.beginPath();
-                ctx.arc(this.x, this.y, this.size, 0, Math.PI * 2);
-                ctx.fillStyle = `rgba(108, 92, 231, ${this.opacity})`;
-                ctx.fill();
-            }
-        }
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1038/s40494-025-02162-3" target="_blank" rel="noopener">Digital preservation and development of architectural heritage from a virtual perspective: a systematic review</a></h2>
+          <p class="pub-authors"><strong>Ma, H.*</strong>, Zhou, Z., &amp; Wang, Y.</p>
+          <p class="pub-venue"><em>npj Heritage Science</em>, 13, 594.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1038/s40494-025-02162-3" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+            <span class="tag">Review</span>
+          </div>
+        </li>
 
-        // Create particles
-        const particleCount = Math.min(100, Math.floor(canvas.width * canvas.height / 12000));
-        for (let i = 0; i < particleCount; i++) {
-            particles.push(new Particle());
-        }
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1177/23998083251362610" target="_blank" rel="noopener">Perceived distance to greenery affects psychological restoration</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Zhang, Y., Cui, Y., Kwan, M., &amp; Cai, J.</p>
+          <p class="pub-venue"><em>Environment and Planning B: Urban Analytics and City Science</em>. Online first.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1177/23998083251362610" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        document.addEventListener('mousemove', (e) => {
-            mousePX = mouseX;
-            mousePY = mouseY;
-            mouseX = e.clientX;
-            mouseY = e.clientY;
-            // Add trail point
-            mouseTrail.push({ x: mouseX, y: mouseY, life: 1 });
-            if (mouseTrail.length > 30) mouseTrail.shift();
-        });
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.cities.2025.105939" target="_blank" rel="noopener">Deep learning meets urban design: assessing streetscape aesthetic and design quality through AI and cluster analysis</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Li, J., &amp; Ye, X.</p>
+          <p class="pub-venue"><em>Cities</em>, 162, 105939.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.cities.2025.105939" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        // Also reset trail when mouse leaves
-        document.addEventListener('mouseleave', () => {
-            mouseTrail = [];
-        });
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1080/10095020.2025.2584862" target="_blank" rel="noopener">How drivers’ depth perception of environmental features influences traffic speed</a></h2>
+          <p class="pub-authors">Zhang, Y., <strong>Ma, H.</strong>, &amp; Kwan, M.</p>
+          <p class="pub-venue"><em>Geo-spatial Information Science</em>, 29(4), 2990–3006.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1080/10095020.2025.2584862" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-        function animateParticles() {
-            ctx.clearRect(0, 0, canvas.width, canvas.height);
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.ufug.2025.128684" target="_blank" rel="noopener">Deciphering hot routes in urban parks: the impact of environmental factors on physical activity amount, intensity and diversity</a></h2>
+          <p class="pub-authors">Li, J., <strong>Ma, H.</strong>, Kwan, M. P., &amp; Zhang, S.</p>
+          <p class="pub-venue"><em>Urban Forestry &amp; Urban Greening</em>, 105, 128684.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.ufug.2025.128684" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-            // Draw mouse trail glow
-            if (mouseTrail.length > 1) {
-                for (let t = 1; t < mouseTrail.length; t++) {
-                    const alpha = (t / mouseTrail.length) * 0.4;
-                    ctx.beginPath();
-                    ctx.moveTo(mouseTrail[t - 1].x, mouseTrail[t - 1].y);
-                    ctx.lineTo(mouseTrail[t].x, mouseTrail[t].y);
-                    ctx.strokeStyle = `rgba(108, 92, 231, ${alpha})`;
-                    ctx.lineWidth = Math.max(1, (t / mouseTrail.length) * 4);
-                    ctx.stroke();
-                }
-                // Glow circle at cursor
-                const gradient = ctx.createRadialGradient(
-                    mouseX, mouseY, 0,
-                    mouseX, mouseY, 80
-                );
-                gradient.addColorStop(0, 'rgba(108, 92, 231, 0.15)');
-                gradient.addColorStop(0.5, 'rgba(0, 206, 201, 0.08)');
-                gradient.addColorStop(1, 'rgba(108, 92, 231, 0)');
-                ctx.fillStyle = gradient;
-                ctx.fillRect(mouseX - 80, mouseY - 80, 160, 160);
-            }
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.trd.2025.104806" target="_blank" rel="noopener">Synergistic role of audio-visual perceptions in promoting bikeshare for active travel</a></h2>
+          <p class="pub-authors">Zhang, K., Song, Q., <strong>Ma, H.</strong>, Qiu, W., Li, M., &amp; Kim, I.</p>
+          <p class="pub-venue"><em>Transportation Research Part D: Transport and Environment</em>, 145, 104806.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.trd.2025.104806" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-            // Decay trail life
-            for (let t = mouseTrail.length - 1; t >= 0; t--) {
-                mouseTrail[t].life -= 0.03;
-                if (mouseTrail[t].life <= 0) {
-                    mouseTrail.splice(t, 1);
-                }
-            }
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.tranpol.2025.03.012" target="_blank" rel="noopener">How about electric vehicle? Sensing owners’ experiences and attitudes through online short video</a></h2>
+          <p class="pub-authors">Cui, Q., Zhang, Y., <strong>Ma, H.</strong>, Zhang, K., Peng, J., Chen, Z., Lin, P., &amp; Lin, Z.</p>
+          <p class="pub-venue"><em>Transport Policy</em>, 167, 1–15.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.tranpol.2025.03.012" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-            particles.forEach((p, i) => {
-                p.update();
-                p.draw();
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2024</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.landurbplan.2024.105171" target="_blank" rel="noopener">How does spatial structure affect psychological restoration? A method based on graph neural networks and street view imagery</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Zhang, Y., Liu, P., Zhang, F., &amp; Zhu, P.</p>
+          <p class="pub-venue"><em>Landscape and Urban Planning</em>, 251, 105171.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.landurbplan.2024.105171" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-                // Connections between particles
-                for (let j = i + 1; j < particles.length; j++) {
-                    const dx = particles[j].x - p.x;
-                    const dy = particles[j].y - p.y;
-                    const dist = Math.sqrt(dx * dx + dy * dy);
-                    if (dist < 150) {
-                        const alpha = 0.08 * (1 - dist / 150);
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(particles[j].x, particles[j].y);
-                        ctx.strokeStyle = `rgba(108, 92, 231, ${alpha})`;
-                        ctx.lineWidth = 0.5;
-                        ctx.stroke();
-                    }
-                }
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2024</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.apgeog.2024.103369" target="_blank" rel="noopener">Sensing noise exposure and its inequality based on noise complaint data through a vision-language hybrid method</a></h2>
+          <p class="pub-authors">Zhang, Y., Kwan, M., &amp; <strong>Ma, H.</strong></p>
+          <p class="pub-venue"><em>Applied Geography</em>, 171, 103369.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.apgeog.2024.103369" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-                // Connections from particle to mouse trail
-                for (let t = 0; t < mouseTrail.length; t += 3) {
-                    const td = mouseTrail[t];
-                    const tdx = td.x - p.x;
-                    const tdy = td.y - p.y;
-                    const tdist = Math.sqrt(tdx * tdx + tdy * tdy);
-                    if (tdist < 180) {
-                        const alpha = 0.12 * (1 - tdist / 180) * (1 - t / mouseTrail.length);
-                        ctx.beginPath();
-                        ctx.moveTo(p.x, p.y);
-                        ctx.lineTo(td.x, td.y);
-                        ctx.strokeStyle = `rgba(0, 206, 201, ${alpha})`;
-                        ctx.lineWidth = 0.8;
-                        ctx.stroke();
-                    }
-                }
-            });
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2024</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.jclepro.2024.142951" target="_blank" rel="noopener">Effective or useless? Assessing the impact of park entrance addition policy on green space services from the 15-min city perspective</a></h2>
+          <p class="pub-authors">Cui, Q., Tang, L., <strong>Ma, H.</strong>, Wei, X., Yi, S., Zhao, D., Lu, H., &amp; Lin, P.</p>
+          <p class="pub-venue"><em>Journal of Cleaner Production</em>, 467, 142951.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.jclepro.2024.142951" target="_blank" rel="noopener">DOI ↗</a>
+          </div>
+        </li>
 
-            animationId = requestAnimationFrame(animateParticles);
-        }
-        animateParticles();
+        <li class="pub" data-pub data-type="journal" data-role="first">
+          <div class="pub-meta"><span>2023</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://doi.org/10.1016/j.ufug.2023.128087" target="_blank" rel="noopener">High or low? Exploring the restorative effects of visual levels on campus spaces using machine learning and street view imagery</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Xu, Q., &amp; Zhang, Y.</p>
+          <p class="pub-venue"><em>Urban Forestry &amp; Urban Greening</em>, 88, 128087.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1016/j.ufug.2023.128087" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        // ===================== Typewriter Effect =====================
-        const titles = [
-            'PhD Student in GeoAI & Environmental Psychology',
-            'Exploring How AI Meets Urban Sustainability',
-            'Simulating Human Mobility with LLM Agents',
-            'Mapping Environmental Inequality with Big Data',
-        ];
+        <li class="pub" data-pub data-type="journal" data-role="coauthor">
+          <div class="pub-meta"><span>2023</span><span class="pub-type">Journal article</span></div>
+          <h2><a href="https://www.mdpi.com/2073-445X/12/8/1542" target="_blank" rel="noopener">The influence of perceived physical and aesthetic quality of rural settlements on tourists’ preferences: a case study of Zhaoxing Dong Village</a></h2>
+          <p class="pub-authors">Jiang, S., <strong>Ma, H.</strong>, Yang, L., &amp; Luo, S.</p>
+          <p class="pub-venue"><em>Land</em>, 12(8), 1542.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://www.mdpi.com/2073-445X/12/8/1542" target="_blank" rel="noopener">Full text ↗</a>
+          </div>
+        </li>
 
-        let titleIndex = 0;
-        let charIndex = 0;
-        let isDeleting = false;
-        const heroTitle = document.getElementById('heroTitle');
+        <li class="pub" data-pub data-type="conference" data-role="first">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Conference paper</span></div>
+          <h2><a href="https://doi.org/10.52842/conf.caadria.2026.1.233" target="_blank" rel="noopener">Sensing street rhythm: a natural language processing-based approach to mapping human perception through deep semantic features in street view images</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Wu, D., Cui, Q., &amp; Zhang, K.</p>
+          <p class="pub-venue"><em>CAADRIA 2026</em>.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.52842/conf.caadria.2026.1.233" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        function typeWriter() {
-            const current = titles[titleIndex];
+        <li class="pub" data-pub data-type="conference" data-role="first">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Conference paper</span></div>
+          <h2><a href="https://doi.org/10.52842/conf.acadia.2025.2.414" target="_blank" rel="noopener">Navigating heat exposure: simulation of route planning based on visual language model agents</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, Zhang, K., &amp; Cai, J.</p>
+          <p class="pub-venue"><em>ACADIA 2025</em>.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.52842/conf.acadia.2025.2.414" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-            if (!isDeleting) {
-                heroTitle.innerHTML = current.substring(0, charIndex + 1) +
-                    '<span class="typing-cursor"></span>';
-                charIndex++;
-                if (charIndex === current.length) {
-                    isDeleting = true;
-                    setTimeout(typeWriter, 2500);
-                    return;
-                }
-                setTimeout(typeWriter, 60 + Math.random() * 40);
-            } else {
-                heroTitle.innerHTML = current.substring(0, charIndex) +
-                    '<span class="typing-cursor"></span>';
-                charIndex--;
-                if (charIndex < 0) {
-                    isDeleting = false;
-                    charIndex = 0;
-                    titleIndex = (titleIndex + 1) % titles.length;
-                    setTimeout(typeWriter, 300);
-                    return;
-                }
-                setTimeout(typeWriter, 30);
-            }
-        }
+        <li class="pub" data-pub data-type="conference" data-role="first">
+          <div class="pub-meta"><span>2024</span><span class="pub-type">Conference paper</span></div>
+          <h2><a href="https://doi.org/10.1007/978-981-99-8405-3_3" target="_blank" rel="noopener">Text semantics to image generation: a method of building facade design based on the Stable Diffusion model</a></h2>
+          <p class="pub-authors"><strong>Ma, H.</strong>, &amp; Zheng, H.</p>
+          <p class="pub-venue">In Yan, C., Chai, H., Sun, T., &amp; Yuan, P. F. (eds), <em>Phygital Intelligence</em>. Springer.</p>
+          <div class="pub-foot">
+            <a class="pub-doi" href="https://doi.org/10.1007/978-981-99-8405-3_3" target="_blank" rel="noopener">DOI ↗</a>
+            <span class="tag">First author</span>
+          </div>
+        </li>
 
-        // ===================== Hero Entrance Animation =====================
-        const heroTl = gsap.timeline({ defaults: { ease: 'power3.out' } });
+        <li class="pub" data-pub data-type="talk" data-role="speaker">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Conference talk</span></div>
+          <h2>Large language model as urban residents for daily greenspace exposure simulation</h2>
+          <p class="pub-venue"><em>2026 International Workshop on Geography and Sustainability: Sustainable Cities</em>, Hong Kong, China. November 2026.</p>
+          <div class="pub-foot"><span class="tag">Talk</span></div>
+        </li>
 
-        heroTl
-            .to('.hero-badge', { opacity: 1, y: 0, duration: 0.8 }, 0.3)
-            .to('.hero-name', { opacity: 1, y: 0, duration: 1 }, 0.5)
-            .to('.hero-title', { opacity: 1, y: 0, duration: 0.8 }, 0.8)
-            .to('.hero-subtitle', { opacity: 1, y: 0, duration: 0.8 }, 1.0)
-            .to('.hero-cta', { opacity: 1, y: 0, duration: 0.8 }, 1.2)
-            .to('.hero-scroll-indicator', { opacity: 1, duration: 0.6 }, 2.0)
-            .call(() => { setTimeout(typeWriter, 500); });
+        <li class="pub" data-pub data-type="talk" data-role="speaker">
+          <div class="pub-meta"><span>2026</span><span class="pub-type">Conference talk</span></div>
+          <h2>DaiLLM: an agent framework based on a large language model and reinforced by AI to generate daily activity trajectories</h2>
+          <p class="pub-venue"><em>The 21st Annual Conference on Geographic Information Science Theory and Methods</em>, Deqing, Zhejiang, China. October 2026.</p>
+          <div class="pub-foot"><span class="tag">Talk</span></div>
+        </li>
 
-        // ===================== Navbar Scroll Effect =====================
-        const navbar = document.getElementById('navbar');
+        <li class="pub" data-pub data-type="talk" data-role="speaker">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Conference talk</span></div>
+          <h2>Simulating daily greenspace exposure: a large language model agent-based approach</h2>
+          <p class="pub-venue"><em>The 3rd International Conference on Urban Science and Intelligence</em>, Bali, Indonesia. August 2025.</p>
+          <div class="pub-foot"><span class="tag">Talk</span></div>
+        </li>
 
-        ScrollTrigger.create({
-            start: 'top -80',
-            onUpdate: (self) => {
-                if (self.progress > 0) {
-                    navbar.classList.add('scrolled');
-                } else {
-                    navbar.classList.remove('scrolled');
-                }
-            }
-        });
+        <li class="pub" data-pub data-type="talk" data-role="speaker">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Conference talk</span></div>
+          <h2>Navigating heat exposure: simulation of route planning based on visual language model agents</h2>
+          <p class="pub-venue"><em>The Fifth International Conference of Urban Climate and Urban Design</em>, Chongqing, China. June 2025.</p>
+          <div class="pub-foot"><span class="tag">Talk</span></div>
+        </li>
 
-        // ===================== Reveal Animations =====================
-        // Sections reveal — 'top bottom' ensures animation fires as soon
-        // as the element enters the viewport, even after nav-jump scrolling
-        gsap.utils.toArray('[data-reveal]').forEach(el => {
-            gsap.from(el, {
-                opacity: 0,
-                y: 40,
-                duration: 1,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+        <li class="pub" data-pub data-type="talk" data-role="speaker">
+          <div class="pub-meta"><span>2025</span><span class="pub-type">Conference talk</span></div>
+          <h2>A natural language processing-based approach: mapping human perception by understanding deep semantic features in street view images</h2>
+          <p class="pub-venue"><em>Academic Annual Conference of the Geographical Society of China</em>, Hangzhou, China. March 2025.</p>
+          <div class="pub-foot"><span class="tag">Talk</span></div>
+        </li>
+      </ol>
 
-        // Side reveals for about section
-        gsap.utils.toArray('[data-reveal-side="left"]').forEach(el => {
-            gsap.from(el, {
-                opacity: 0,
-                x: -50,
-                duration: 1.2,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+      <p class="empty-state" id="pub-empty" hidden>No entries in this category.</p>
 
-        gsap.utils.toArray('[data-reveal-side="right"]').forEach(el => {
-            gsap.from(el, {
-                opacity: 0,
-                x: 50,
-                duration: 1.2,
-                ease: 'power3.out',
-                scrollTrigger: {
-                    trigger: el,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+      <p class="list-note">* Corresponding author. This list was last updated in December 2026. It covers peer-reviewed journal articles, conference papers and conference presentations.</p>
 
-        // ===================== Stat Number Animation =====================
-        gsap.utils.toArray('.about-stat').forEach(stat => {
-            const numEl = stat.querySelector('.stat-number');
-            const target = parseInt(numEl.dataset.count);
+      <section class="closing reveal">
+        <p>For the full record, including education and awards, see the <a href="#about">about me ↗</a>.</p>
+      </section>
 
-            ScrollTrigger.create({
-                trigger: stat,
-                start: 'top bottom',
-                onEnter: () => {
-                    gsap.to(numEl, {
-                        textContent: target,
-                        duration: 2,
-                        ease: 'power2.out',
-                        snap: { textContent: 1 },
-                        delay: 0.3,
-                        overwrite: 'auto',
-                    });
-                },
-                once: true,
-            });
-        });
+      <footer class="site-foot">
+        <span>© <span data-year>2026</span> Haoran Ma</span>
+        <span>Publications · 2023—2026</span>
+      </footer>
+    
+        </div>
+      </div>
+    </section>
 
-        // ===================== Interest Cards Stagger =====================
-        gsap.utils.toArray('.interest-card').forEach((card, i) => {
-            gsap.to(card, {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                ease: 'power3.out',
-                delay: i * 0.12,
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+    <section class="page-panel" id="about" data-panel="about" aria-labelledby="tab-about">
+      <a class="panel-tab" id="tab-about" href="#about" data-tab="about">
+        <span class="tab-number">03</span>
+        <span class="tab-text">About me</span>
+      </a>
+      <div class="panel-scroll" tabindex="0">
+        <div class="tab-content">
+      <header class="page-head reveal">
+        <p class="panel-brand"><span class="panel-name">Haoran Ma</span></p>
+        <h1>About me</h1>
+        <div class="cv-lead">
+          <p class="lead">A short record of education, research appointments, awards and technical training. The downloadable PDF includes the full publication and presentation record.</p>
+          <a class="button cv-download" href="assets/Haoran_Ma_CV_202612.pdf" target="_blank" rel="noopener">Download CV <span class="arrow" aria-hidden="true">↗</span><span class="sr-only"> (PDF, opens in a new tab)</span></a>
+        </div>
+      </header>
 
-        // ===================== Publication Items Stagger =====================
-        function animatePubItems(filter) {
-            const items = document.querySelectorAll('.pub-item');
-            items.forEach((item, i) => {
-                const type = item.dataset.type;
-                if (filter === 'all' || type === filter) {
-                    item.style.display = 'block';
-                    gsap.fromTo(item, { opacity: 0, x: -30, scale: 0.98 },
-                        {
-                            opacity: 1,
-                            x: 0,
-                            scale: 1,
-                            duration: 0.5,
-                            ease: 'power3.out',
-                            delay: i * 0.08,
-                            scrollTrigger: {
-                                trigger: item,
-                                start: 'top bottom',
-                                once: true,
-                            }
-                        }
-                    );
-                } else {
-                    item.style.display = 'none';
-                }
-            });
-        }
+      <div class="cv-columns">
+        <div class="cv-col">
+          <section class="cv-section reveal" aria-labelledby="education-title">
+        <h2 id="education-title">Education</h2>
 
-        // Publication filter buttons
-        document.querySelectorAll('.pub-filter button').forEach(btn => {
-            btn.addEventListener('click', () => {
-                document.querySelectorAll('.pub-filter button').forEach(b => b.classList.remove('active'));
-                btn.classList.add('active');
-                const filter = btn.dataset.filter;
-                // Kill existing ScrollTriggers for pub items
-                ScrollTrigger.getAll().forEach(st => {
-                    if (st.vars.trigger && st.vars.trigger.classList && st.vars.trigger.classList.contains(
-                            'pub-item')) {
-                        st.kill();
-                    }
-                });
-                animatePubItems(filter);
-            });
-        });
+        <article class="cv-entry">
+          <div class="cv-when">2025 —<br>present</div>
+          <div>
+            <h3>The Chinese University of Hong Kong</h3>
+            <p class="cv-role">PhD, Earth System and Geoinformation Science</p>
+            <p class="cv-detail">Institute of Space and Earth Information Science. Supervisor: <a href="http://meipokwan.org/" target="_blank" rel="noopener">Prof. Mei-Po Kwan</a>. Research interests: GeoAI, environmental psychology, green exposure, inequality and LLM-based agent models.</p>
+          </div>
+        </article>
 
-        // Initial publication animation
-        setTimeout(() => animatePubItems('all'), 500);
+        <article class="cv-entry">
+          <div class="cv-when">2021 —<br>2024</div>
+          <div>
+            <h3>Jiangnan University</h3>
+            <p class="cv-role">Master of Environmental Design</p>
+            <p class="cv-detail">Thesis: research on the renewal design of Nanjing community parks based on landscape visual quantification.</p>
+          </div>
+        </article>
 
-        // ===================== Timeline Items Stagger =====================
-        // Use the section header as trigger; animate in when section enters viewport
-        const experienceTrigger = document.querySelector('#experience .section-container');
-        // Set initial state explicitly
-        gsap.set('.timeline-item', { opacity: 0, y: 30 });
-        gsap.utils.toArray('.timeline-item').forEach((item, i) => {
-            gsap.to(item, {
-                opacity: 1,
-                y: 0,
-                duration: 0.8,
-                ease: 'power3.out',
-                delay: i * 0.15,
-                scrollTrigger: {
-                    trigger: experienceTrigger,
-                    start: 'top bottom',
-                    toggleActions: 'play none none none',
-                    once: true,
-                    invalidateOnRefresh: true,
-                }
-            });
-        });
+        <article class="cv-entry">
+          <div class="cv-when">2017 —<br>2021</div>
+          <div>
+            <h3>Chongqing University</h3>
+            <p class="cv-role">Bachelor of Environmental Design</p>
+            <p class="cv-detail">Main courses: residential district planning and design; landscape planning and design of pedestrian streets.</p>
+          </div>
+        </article>
+      </section>
 
-        // ===================== Honor Cards Stagger =====================
-        gsap.utils.toArray('.honor-card').forEach((card, i) => {
-            gsap.to(card, {
-                opacity: 1,
-                y: 0,
-                duration: 0.6,
-                ease: 'back.out(1.5)',
-                delay: i * 0.08,
-                scrollTrigger: {
-                    trigger: card,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+      <section class="cv-section reveal" aria-labelledby="appointments-title">
+        <h2 id="appointments-title">Research &amp; professional experience</h2>
 
-        // ===================== Skills Cloud Stagger =====================
-        gsap.utils.toArray('.skill-tag').forEach((tag, i) => {
-            gsap.to(tag, {
-                opacity: 1,
-                scale: 1,
-                duration: 0.5,
-                ease: 'back.out(2)',
-                delay: i * 0.04,
-                scrollTrigger: {
-                    trigger: tag,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+        <article class="cv-entry">
+          <div class="cv-when">2024 —<br>2025</div>
+          <div>
+            <h3>Institute of Space and Earth Information Science, CUHK</h3>
+            <p class="cv-role">Research Assistant · Full-time</p>
+            <p class="cv-detail">Research on public welfare, exposure and inequality: urban noise exposure inequality, green space exposure and health. Led data analysis, visualisation and paper writing. Supervisor: Prof. Mei-Po Kwan.</p>
+          </div>
+        </article>
 
-        // ===================== Others Gallery Stagger =====================
-        gsap.utils.toArray('.others-item').forEach((item, i) => {
-            gsap.to(item, {
-                opacity: 1,
-                x: 0,
-                duration: 0.7,
-                ease: 'power3.out',
-                delay: i * 0.15,
-                scrollTrigger: {
-                    trigger: item,
-                    start: 'top bottom',
-                    once: true,
-                }
-            });
-        });
+        <article class="cv-entry">
+          <div class="cv-when">2023</div>
+          <div>
+            <h3>Machine Intelligence Lab, Westlake University</h3>
+            <p class="cv-role">Visiting Student · Full-time</p>
+            <p class="cv-detail">Used large language and vision-language models as sensing and control interfaces for robotic arms. Built the simulation environment and VLM codebase. Supervisor: Prof. Donglin Wang.</p>
+          </div>
+        </article>
 
-        // ===================== Easter Egg: Avatar Flip =====================
-        const avatarFlip = document.getElementById('avatarFlip');
-        avatarFlip.addEventListener('click', () => {
-            const inner = avatarFlip.querySelector('.avatar-inner');
-            inner.classList.toggle('flipped');
-        });
+        <article class="cv-entry">
+          <div class="cv-when">2020 —<br>2021</div>
+          <div>
+            <h3>Chongqing University Architectural Planning and Design Institute</h3>
+            <p class="cv-role">Urban Planning Intern · Part-time</p>
+            <p class="cv-detail">Contributed to future development planning for Jinfo Mountain and the Nanchuan District Industrial Park. Produced project texts, animations and models.</p>
+          </div>
+        </article>
 
-        // ===================== Mobile Navigation =====================
-        const navToggle = document.getElementById('navToggle');
-        const navLinks = document.getElementById('navLinks');
+        <article class="cv-entry">
+          <div class="cv-when">2019</div>
+          <div>
+            <h3>PT Landscape Design</h3>
+            <p class="cv-role">Landscape Architecture Intern · Full-time</p>
+            <p class="cv-detail">Worked on residential landscape design projects, with responsibility for project texts and landscape facility design.</p>
+          </div>
+        </article>
+      </section>
+        </div>
+        <div class="cv-col">
+          <section class="cv-section reveal" aria-labelledby="honors-title">
+        <h2 id="honors-title">Honors &amp; awards</h2>
+        <ul class="cv-list">
+          <li><span>China National Scholarship</span><span>2023 · 2021</span></li>
+          <li><span>China Encouragement Scholarship</span><span>2019</span></li>
+          <li><span>Jiangnan University Academic Scholarship, First Class</span><span>2022</span></li>
+          <li><span>Chongqing University Academic Scholarship, First Class</span><span>2017 · 2019</span></li>
+          <li><span>National University Digital Art Design Competition, First Prize</span><span>2022</span></li>
+          <li><span>The 9th China Colleges and Universities Design Competition, First Prize</span><span>2022</span></li>
+          <li><span>World Campus Masters, Top Three</span><span>2021</span></li>
+          <li><span>Yuanye Cup, Second Prize</span><span>2021</span></li>
+        </ul>
+      </section>
 
-        navToggle.addEventListener('click', () => {
-            navToggle.classList.toggle('active');
-            navLinks.classList.toggle('open');
-        });
+      <section class="cv-section reveal" aria-labelledby="skills-title">
+        <h2 id="skills-title">Skills &amp; languages</h2>
+        <dl class="skills">
+          <div>
+            <dt>Programming</dt>
+            <dd>Python, LaTeX, Markdown, Codex, Claude Code, Figma</dd>
+          </div>
+          <div>
+            <dt>Spatial &amp; design</dt>
+            <dd>ArcGIS, AutoCAD, Rhino, SPSS, Photoshop</dd>
+          </div>
+          <div>
+            <dt>Languages</dt>
+            <dd>Chinese (native), English (intermediate), Japanese (beginner)</dd>
+          </div>
+        </dl>
+      </section>
+        </div>
+      </div>
 
-        // Close nav on link click
-        document.querySelectorAll('.nav-links a').forEach(link => {
-            link.addEventListener('click', () => {
-                navToggle.classList.remove('active');
-                navLinks.classList.remove('open');
-            });
-        });
+      <section class="closing reveal">
+        <p>Selected publications and conference papers are listed on the <a href="#publications">publications page ↗</a>.</p>
+      </section>
 
-        // Click logo to scroll to top
-        document.querySelector('.logo').addEventListener('click', () => {
-            window.scrollTo({ top: 0, behavior: 'smooth' });
-        });
+      <footer class="site-foot">
+        <span>© <span data-year>2026</span> Haoran Ma</span>
+        <span>About me · Updated December 2026</span>
+      </footer>
+    
+        </div>
+      </div>
+    </section>
 
-        // ===================== Smooth Anchor Scroll =====================
-        document.querySelectorAll('a[href^="#"]').forEach(anchor => {
-            anchor.addEventListener('click', function(e) {
-                e.preventDefault();
-                const target = document.querySelector(this.getAttribute('href'));
-                if (target) {
-                    target.scrollIntoView({ behavior: 'smooth', block: 'start' });
-                }
-            });
-        });
+    <section class="page-panel" id="design" data-panel="design" aria-labelledby="tab-design">
+      <a class="panel-tab" id="tab-design" href="#design" data-tab="design">
+        <span class="tab-number">04</span>
+        <span class="tab-text">My works</span>
+      </a>
+      <div class="panel-scroll" tabindex="0">
+        <div class="tab-content">
+          <header class="page-head reveal">
+            <p class="panel-brand"><span class="panel-name">Haoran Ma</span></p>
+            <h1>My works</h1>
+            <p class="lead">I trained in environmental design and landscape architecture. My design work moves between landscape renewal, generative facade studies and computational ways of reading urban aesthetics.</p>
+          </header>
 
-        // ===================== Refresh ScrollTrigger =====================
-        // Ensure all ScrollTriggers are properly calculated
-        window.addEventListener('load', () => {
-            ScrollTrigger.refresh();
-        });
+          <div class="design-grid">
+            <article class="design-card reveal">
+              <a class="design-media" href="assets/Hand_Drawings_2019.pdf" target="_blank" rel="noopener" aria-label="Open the hand drawings portfolio PDF">
+                <img src="assets/img/design-hand-drawings.webp" width="1287" height="789" alt="Colour hand sketch of a landscaped park with trees, paths and people." loading="lazy">
+              </a>
+              <p class="design-meta">2019 · Sketchbook · PDF</p>
+              <h2><a href="assets/Hand_Drawings_2019.pdf" target="_blank" rel="noopener">Hand drawings</a></h2>
+              <p class="design-desc">Freehand sketches and colour studies of streets, landscapes and traditional architecture.</p>
+            </article>
 
-        // Refresh on any layout change
-        let resizeTimer;
-        window.addEventListener('resize', () => {
-            clearTimeout(resizeTimer);
-            resizeTimer = setTimeout(() => ScrollTrigger.refresh(), 250);
-        });
+<article class="design-card reveal">
+              <a class="design-media" href="assets/DISORDER_Portfolio_2017-2020.pdf" target="_blank" rel="noopener" aria-label="Open the DISORDER landscape and architecture portfolio PDF">
+                <img src="assets/img/design-portfolio-disorder.webp" width="1600" height="566" alt="Landscape rendering spread from the DISORDER portfolio." loading="lazy">
+              </a>
+              <p class="design-meta">2017—2020 · Selected works · PDF</p>
+              <h2><a href="assets/DISORDER_Portfolio_2017-2020.pdf" target="_blank" rel="noopener">DISORDER — selected works</a></h2>
+              <p class="design-desc">A collection of undergraduate landscape and architectural projects from Chongqing University, spanning park design, community space and ecological strategies.</p>
+            </article>
 
-        // ===================== Lightbox =====================
-        const lightbox = document.getElementById('lightbox');
-        const lightboxImg = document.getElementById('lightboxImg');
-        const lightboxClose = document.getElementById('lightboxClose');
-        const lbPrev = document.getElementById('lbPrev');
-        const lbNext = document.getElementById('lbNext');
-        const lbCounter = document.getElementById('lbCounter');
+<article class="design-card reveal">
+              <a class="design-media" href="assets/Huanggang_Dong_Village_Graduation_Project.pdf" target="_blank" rel="noopener" aria-label="Open the Huanggang Dong village graduation project PDF">
+                <img src="assets/img/design-graduation-dong.webp" width="1429" height="1011" alt="Architectural rendering of the Huanggang Dong village resort set against a painted mountain landscape." loading="lazy">
+              </a>
+              <p class="design-meta">2021 · Graduation project · PDF</p>
+              <h2><a href="assets/Huanggang_Dong_Village_Graduation_Project.pdf" target="_blank" rel="noopener">别有侗天 · Huanggang Dong village</a></h2>
+              <p class="design-desc">A tourism resort and landscape plan for Huanggang Dong village in Liping, Guizhou, combining heritage protection, village planning and new resort architecture.</p>
+            </article>
 
-        function getGalleryImages() {
-            return Array.from(document.querySelectorAll('.others-image img')).map(img => ({
-                src: img.src,
-                alt: img.alt
-            }));
-        }
+<article class="design-card reveal">
+              <a class="design-media" href="https://doi.org/10.1007/978-981-99-8405-3_3" target="_blank" rel="noopener" aria-label="Read the facade generation paper">
+                <img src="assets/img/design-facade.webp" width="885" height="1077" alt="Grid of generated building facade variations." loading="lazy">
+              </a>
+              <p class="design-meta">2023 · CDRF / Springer</p>
+              <h2><a href="https://doi.org/10.1007/978-981-99-8405-3_3" target="_blank" rel="noopener">Generative facade studies</a></h2>
+              <p class="design-desc">Text-to-image experiments with Stable Diffusion and ControlNet, exploring how prompts and edge conditions shape architectural facade design.</p>
+            </article>
 
-        function openLightbox(index) {
-            const images = getGalleryImages();
-            if (!images.length) return;
-            lbCurrentIndex = index;
-            updateLightboxImage(images);
-            lightbox.classList.add('active');
-        }
+<article class="design-card design-card--feature reveal">
+              <a class="design-media design-media--video" href="https://www.bilibili.com/video/BV157411d7xq/" target="_blank" rel="noopener" aria-label="Watch the iPad landscape quick design video on Bilibili">
+                <img src="assets/img/design-quick-plan.webp" width="1284" height="802" alt="Hand-drawn landscape plan for a quick design exercise." loading="lazy">
+                <span class="design-play" aria-hidden="true">▶</span>
+              </a>
+              <div class="design-feature-body">
+                <p class="design-meta">2020 · 快题设计 tutorial · Video</p>
+                <h2><a href="https://www.bilibili.com/video/BV157411d7xq/" target="_blank" rel="noopener">iPad landscape quick design</a></h2>
+                <p class="design-desc">A rapid landscape design demonstration on iPad, working through plan composition, planting, paths and spatial expression as part of a short tutorial series.</p>
+              </div>
+            </article>
+          </div>
 
-        function updateLightboxImage(images) {
-            const img = images[lbCurrentIndex];
-            lightboxImg.src = img.src;
-            lightboxImg.alt = img.alt;
-            lbCounter.textContent = `${lbCurrentIndex + 1} / ${images.length}`;
-        }
+          <footer class="site-foot">
+            <span>© <span data-year>2026</span> Haoran Ma</span>
+            <span>My works · Updated December 2026</span>
+          </footer>
+        </div>
+      </div>
+    </section>
 
-        function closeLightbox() {
-            lightbox.classList.remove('active');
-        }
+    <section class="page-panel" id="contact" data-panel="contact" aria-labelledby="tab-contact">
+      <a class="panel-tab" id="tab-contact" href="#contact" data-tab="contact">
+        <span class="tab-number">05</span>
+        <span class="tab-text">Contact</span>
+      </a>
+      <div class="panel-scroll" tabindex="0">
+        <div class="tab-content">
+      <header class="page-head reveal">
+        <p class="panel-brand"><span class="panel-name">Haoran Ma</span></p>
+        <h1>Contact</h1>
+        <p class="contact-lead">I’m always glad to hear from people working on the same questions — especially at the edges of urban data, health and computation.</p>
+      </header>
 
-        function lbNavigate(dir) {
-            const images = getGalleryImages();
-            if (!images.length) return;
-            lbCurrentIndex = (lbCurrentIndex + dir + images.length) % images.length;
-            updateLightboxImage(images);
-        }
+      <section class="contact-block reveal" aria-labelledby="email-title">
+        <p class="contact-label" id="email-title">Email</p>
+        <div class="contact-actions">
+          <a class="button" href="mailto:haoranma@link.cuhk.edu.hk">Email me <span class="arrow" aria-hidden="true">↗</span></a>
+          <button class="copy-button" type="button" data-copy-email="haoranma@link.cuhk.edu.hk">Copy email</button>
+        </div>
+      </section>
 
-        let lbCurrentIndex = 0;
+      <div class="contact-grid reveal">
+        <div>
+          <p class="contact-label">Affiliation</p>
+          <p>Institute of Space and Earth Information Science<br>The Chinese University of Hong Kong<br>Shatin, New Territories<br>Hong Kong SAR</p>
+        </div>
+        <div>
+          <p class="contact-label">Elsewhere</p>
+          <p>
+            <a href="https://scholar.google.com.hk/citations?user=bRDCgxQAAAAJ&amp;hl=en" target="_blank" rel="noopener">Google Scholar ↗</a><br>
+            <a href="https://www.researchgate.net/profile/Haoran-Ma-11" target="_blank" rel="noopener">ResearchGate ↗</a><br>
+            <a href="https://www.iseis.cuhk.edu.hk/" target="_blank" rel="noopener">CUHK ISEIS ↗</a>
+          </p>
+        </div>
+      </div>
 
-        // Open on image click
-        document.querySelectorAll('.others-image img').forEach((img, i) => {
-            img.addEventListener('click', () => {
-                openLightbox(i);
-            });
-        });
+      <div class="contact-note reveal">
+        <p>For research collaboration, data, talks or a shared interest in how cities shape everyday health, email is the best place to start. I’m happy to hear about projects that take mobility, exposure and lived experience seriously.</p>
+      </div>
 
-        // Lightbox nav buttons
-        lbPrev.addEventListener('click', (e) => { e.stopPropagation(); lbNavigate(-1); });
-        lbNext.addEventListener('click', (e) => { e.stopPropagation(); lbNavigate(1); });
+      <div class="coordinates reveal">
+        <span>22.4196° N · 114.2069° E</span>
+        <span>Shatin, Hong Kong</span>
+      </div>
 
-        // Close on overlay / close button click
-        lightbox.addEventListener('click', closeLightbox);
-        lightboxImg.addEventListener('click', (e) => e.stopPropagation());
-        lightboxClose.addEventListener('click', closeLightbox);
+      <section class="closing reveal">
+        <p>For a fuller picture of my work, start with <a href="#about">about me ↗</a> or the <a href="#publications">publication list ↗</a>.</p>
+      </section>
 
-        // Close on Escape, navigate on arrows
-        document.addEventListener('keydown', (e) => {
-            if (!lightbox.classList.contains('active')) return;
-            if (e.key === 'Escape') closeLightbox();
-            else if (e.key === 'ArrowLeft') lbNavigate(-1);
-            else if (e.key === 'ArrowRight') lbNavigate(1);
-        });
-    </script>
+      <footer class="site-foot">
+        <span>© <span data-year>2026</span> Haoran Ma</span>
+        <span>Contact · Hong Kong SAR</span>
+      </footer>
+    
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <dialog class="lightbox" id="event-lightbox" aria-label="Event photo viewer">
+    <div class="lightbox-shell">
+      <button class="lightbox-close" type="button" data-lightbox-close>Close <span aria-hidden="true">×</span></button>
+      <button class="lightbox-arrow lightbox-prev" type="button" data-lightbox-prev aria-label="Previous photo">←</button>
+      <figure class="lightbox-figure">
+        <img class="lightbox-image" data-lightbox-image alt="">
+        <figcaption class="lightbox-caption">
+          <span data-lightbox-caption></span>
+          <span class="lightbox-count" data-lightbox-count></span>
+        </figcaption>
+      </figure>
+      <button class="lightbox-arrow lightbox-next" type="button" data-lightbox-next aria-label="Next photo">→</button>
+    </div>
+  </dialog>
+
+  <script src="assets/main.js"></script>
 </body>
 </html>
